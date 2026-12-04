@@ -89,3 +89,31 @@ if '--set' in sys.argv:
             await pg.goto('file://'+os.path.abspath(fn)); await pg.wait_for_timeout(800)
             await pg.screenshot(path=os.path.join(out,'set.png')); await b.close()
     asyncio.run(r2()); print('set',os.path.join(out,'set.png'))
+
+# ---- single item card: python3 tools_xhs.py OUT --item CODE "标题" "副标题" "实拍,官方图" ----
+if '--item' in sys.argv:
+    k=sys.argv.index('--item'); code=sys.argv[k+1]; title=sys.argv[k+2]; sub=sys.argv[k+3]
+    labels=(sys.argv[k+4] if len(sys.argv)>k+4 else '').split(',')
+    pos=(sys.argv[k+5] if len(sys.argv)>k+5 else '').split(',')
+    it=next(i for i in d['items'] if i['code']==code)
+    price='免费' if it['price']==0 else f"${it['price']}"
+    chips=''.join(f'<span style="border:2px solid rgba(241,247,242,.6);border-radius:999px;padding:4px 18px;font-size:30px">{e(c)}</span>' for c in sub.split('·') if c.strip())
+    ph=it['photos'][:2]
+    cells=''.join(f'''<div style="position:relative;border-radius:24px;overflow:hidden;background:#eef4ee"><img src="{src(p)}" style="width:100%;height:100%;object-fit:cover;object-position:{pos[n] if n<len(pos) and pos[n] else 'top'};display:block">
+{f'<span style="position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.6);color:#fff;font-size:26px;padding:4px 16px;border-radius:999px">{e(labels[n])}</span>' if n<len(labels) and labels[n] else ''}</div>''' for n,p in enumerate(ph))
+    html_=f"""<html><head><meta charset=utf-8>{base}</head><body style="height:1440px;background:#1d4a33;color:#f1f7f2;padding:56px 56px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:30px;opacity:.85;letter-spacing:2px">毕业回国 · JSQ 出闲置二手</span><span style="background:rgba(0,0,0,.35);border-radius:999px;padding:2px 16px;font-size:28px">{e(code)}</span></div>
+<div style="font-family:{SERIF};font-weight:700;font-size:84px;line-height:1.12;margin-top:20px">{e(title)}</div>
+<div style="display:flex;gap:14px;margin-top:24px;align-items:center;flex-wrap:wrap"><span style="background:#d85f35;color:#fff;font-size:44px;font-weight:700;padding:4px 26px;border-radius:999px">{price}</span>{chips}</div>
+<div style="display:grid;grid-template-columns:repeat({len(ph)},1fr);height:{1440-56-56-430}px;gap:20px;margin-top:40px">{cells}</div>
+<div style="margin-top:26px;font-size:30px;opacity:.85">📍 Journal Square PATH 站附近自提</div>
+</body></html>"""
+    fn=os.path.join(out,f'item-{code}.html'); open(fn,'w').write(html_)
+    async def r3():
+        async with async_playwright() as p:
+            exe='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
+            b=await p.chromium.launch(executable_path=exe) if exe else await p.chromium.launch()
+            pg=await b.new_page(viewport={'width':1080,'height':1440})
+            await pg.goto('file://'+os.path.abspath(fn)); await pg.wait_for_timeout(800)
+            await pg.screenshot(path=os.path.join(out,f'item-{code}.png')); await b.close()
+    asyncio.run(r3()); print('item',os.path.join(out,f'item-{code}.png'))
