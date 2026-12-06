@@ -77,6 +77,8 @@ dialog::backdrop{background:rgba(10,20,14,.55)}
       <a href="./" style="color:var(--mute);font-size:14px">查看买家页 →</a>
       <div class="row"><button class="btn" id="shopBtn">卖家信息</button><button class="btn" id="reload">刷新</button><button class="btn main" id="addBtn">＋ 新增物品</button></div>
     </div>
+    <div class="row" id="chans" style="margin-top:14px"></div>
+    <div id="ship"></div>
     <input id="q" type="search" placeholder="搜索编号、名称、描述…" autocomplete="off" aria-label="搜索物品" style="margin-top:14px">
     <div class="list" id="list"></div>
     <details class="card" id="ledger" style="margin-top:22px"><summary style="cursor:pointer;font-weight:500">收入明细</summary><div id="ledgerBody"></div></details>
@@ -129,7 +131,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const md=s=>s?(+s.slice(5,7))+"/"+(+s.slice(8,10)):"";
-let token="",data=null,sha="",editing=null,photos=[],busy=false,query="";
+let token="",data=null,sha="",editing=null,photos=[],busy=false,query="",chan="自提";
+const chanOf=i=>i.channel||"自提";
 const SYN={"花":"植物","绿植":"植物","盆栽":"植物","草":"植物","肥":"肥料 液体肥","肥料":"肥","化肥":"肥","营养土":"土","植料":"土","营养液":"液体肥","灯":"灯泡 led","补光":"生长灯","水壶":"浇水壶","浇花":"浇水壶","浇水":"浇水壶","喷壶":"浇水壶","架子":"架","花架":"植物架","黑胶":"唱片","音乐":"唱片 唱片机","音响":"唱片机","播放器":"唱片机","家电":"电器","花瓶":"花瓶 瓶","摆件":"家居装饰","装饰":"家居装饰","热水壶":"电热水壶","隔断":"隔断帘","帘子":"隔断帘","窗帘":"隔断帘","屏风":"隔断帘","挡帘":"隔断帘","烧水":"电热水壶","保温杯":"保温壶","毛球":"去毛球器","酒瓶":"空酒瓶","土":"土 植料 珍珠岩","工具":"园艺套装","宜家":"ikea","绿萝":"pothos","免费送":"免费"};
 const norm=s=>String(s??"").toLowerCase().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\s,，。、;；:：()（）\-_/·.]+/g,"");
 function hay(i){return norm([i.code,i.name,i.category,i.condition,i.note,i.status,+i.price===0?"免费":""].join(" "))}
@@ -188,17 +191,22 @@ async function commit(msg,mutate){
 
 function render(){
   if(!data)return;
-  const it=data.items||[];
-  const on=it.filter(i=>i.status==="在售"||i.status==="已预订");
-  $("sOn").textContent=on.length;$("sSold").textContent=it.filter(i=>i.status==="已售出").length;
+  const all=data.items||[];
+  const it=all.filter(i=>chan==="全部"||chanOf(i)===chan);
+  $("chans").innerHTML=["自提","Vinted","全部"].map(c=>`<button class="btn small${c===chan?" main":""}" data-ch="${c}">${c}（${c==="全部"?all.length:all.filter(i=>chanOf(i)===c).length}）</button>`).join("");
+  const pend=all.filter(i=>i.shipStatus==="待寄出");
+  $("ship").innerHTML=pend.length?`<div class="card" style="margin-top:12px;border-color:var(--terra)"><b style="color:var(--terra)">Vinted 待寄出 ${pend.length} 件</b>${pend.map(i=>`<div class="row" style="justify-content:space-between"><span>${esc(i.code)} ${esc(i.name)}</span><a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:var(--terra);font-size:14px">打开 Vinted</a></div>`).join("")}<span class="hint">二维码在 Vinted「My orders → In progress」里，或看 Claude 每天发的待寄清单</span></div>`:"";
+  const on=all.filter(i=>i.status==="在售"||i.status==="已预订");
+  $("sOn").textContent=on.length;$("sSold").textContent=all.filter(i=>i.status==="已售出").length;
   $("sVal").textContent="$"+on.reduce((s,i)=>s+(+i.price||0),0);
-  const sold=it.filter(i=>i.status==="已售出");
+  const sold=all.filter(i=>i.status==="已售出");
   const got=i=>i.soldPrice??i.price??0;
-  const rev=sold.reduce((s,i)=>s+(+got(i)||0),0),list=sold.reduce((s,i)=>s+(+i.price||0),0);
+  const rev=Math.round(sold.reduce((s,i)=>s+(+got(i)||0),0)*100)/100,list=sold.reduce((s,i)=>s+(+i.price||0),0);
   $("sRev").textContent="$"+rev;
-  const byCat={};sold.forEach(i=>{const c=byCat[i.category]||(byCat[i.category]={n:0,r:0});c.n++;c.r+=+got(i)||0});
+  const byCat={};sold.forEach(i=>{const k=chanOf(i)+" · "+i.category;const c=byCat[k]||(byCat[k]={n:0,r:0});c.n++;c.r=Math.round((c.r+(+got(i)||0))*100)/100});
+  const byCh={};sold.forEach(i=>{const c=byCh[chanOf(i)]||(byCh[chanOf(i)]={n:0,r:0});c.n++;c.r+=+got(i)||0});
   $("ledgerBody").innerHTML=sold.length?`<p class="hint" style="margin:10px 0">共卖出 ${sold.length} 件，收入 $${rev}${list?`，相当于标价的 ${Math.round(rev/list*100)}%`:""}</p>`+
-    Object.entries(byCat).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(c)}（${v.n} 件）</span><b>$${v.r}</b></div>`).join("")+
+    Object.entries(byCh).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:2px solid var(--line)"><b>${esc(c)}（${v.n} 件）</b><b>$${Math.round(v.r*100)/100}</b></div>`).join("")+Object.entries(byCat).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(c)}（${v.n} 件）</span><b>$${v.r}</b></div>`).join("")+
     `<div style="margin-top:12px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))).map(i=>`<div class="row hint" style="justify-content:space-between"><span>${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)}</span><span>$${esc(got(i))}${i.price!=null&&+got(i)!==+i.price?`（标价 $${esc(i.price)}）`:""}</span></div>`).join("")}</div>`
     :`<p class="hint">还没有卖出的东西。</p>`;
   const groups=[["已预订"],["在售"],["待上架"],["已售出","送人/自留"]];
@@ -208,7 +216,7 @@ function render(){
     return `<div class="grp">${names[k]}（${rows.length}）</div>`+rows.map(i=>{const p=imgSrc((i.photos||[])[0]||"");
     return `<div class="arow">${p?`<img src="${esc(p)}" alt="">`:`<div class="th"></div>`}
     <div class="meta"><strong>${esc(i.code)} ${esc(i.name)}</strong>
-    <small>${i.price!=null?"$"+esc(i.price):"未定价"}${i.listedAt?" · 上架 "+esc(md(i.listedAt)):""}${i.soldAt?" · 售出 "+esc(md(i.soldAt)):""}${i.status==="已售出"&&i.soldPrice!=null&&+i.soldPrice!==+i.price?" · 成交 $"+esc(i.soldPrice):""}</small>${i.privateNote?`<small style="color:var(--terra)">备注：${esc(i.privateNote)}</small>`:""}</div>
+    <small>${i.price!=null?"$"+esc(i.price):"未定价"}${i.listedAt?" · 上架 "+esc(md(i.listedAt)):""}${i.soldAt?" · 售出 "+esc(md(i.soldAt)):""}${i.status==="已售出"&&i.soldPrice!=null&&+i.soldPrice!==+i.price?" · 成交 $"+esc(i.soldPrice):""}</small>${i.channel==="Vinted"?`<small>Vinted${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">打开</a></small>`:""}${i.privateNote?`<small style="color:var(--terra)">备注：${esc(i.privateNote)}</small>`:""}</div>
     <div class="ctl"><select data-s="${esc(i.code)}" aria-label="状态">${STATUSES.map(s=>`<option${s===i.status?" selected":""}>${s}</option>`).join("")}</select>
     <button class="btn small" data-e="${esc(i.code)}">编辑</button></div></div>`}).join("")}).join("");
 }
@@ -254,6 +262,7 @@ $("file").onchange=async e=>{
   $("upMsg").textContent="";
 };
 document.addEventListener("click",e=>{
+  const ch=e.target.closest("[data-ch]");if(ch){chan=ch.dataset.ch;render();return}
   const t=e.target.closest("[data-e],[data-k]");if(!t)return;
   if(t.dataset.e)openEdit(t.dataset.e);else{photos.splice(+t.dataset.k,1);drawThumbs()}
 });

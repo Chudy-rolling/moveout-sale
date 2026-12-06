@@ -4,7 +4,7 @@ import json,sys,html,os,subprocess
 repo=os.path.dirname(os.path.abspath(__file__)); out=sys.argv[1]
 d=json.load(open(os.path.join(repo,'items.json'))); shop=d['shop']
 RANK={"在售":0,"已预订":1,"已售出":2}
-items=sorted([i for i in d['items'] if i['status'] in RANK],key=lambda i:(RANK[i['status']],i['code']))
+items=sorted([i for i in d['items'] if i['status'] in RANK and i.get('channel')!='Vinted'],key=lambda i:(RANK[i['status']],i['code']))
 on=[i for i in items if i['status']!='已售出']
 e=html.escape
 src=lambda p:'file://'+os.path.join(repo,p)
