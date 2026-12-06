@@ -95,6 +95,7 @@ dialog::backdrop{background:rgba(10,20,14,.55)}
   <label>新旧程度<input id="fCond"></label>
   <label>描述（买家可见）<textarea id="fNote"></textarea></label>
   <label>私人备注（买家页不显示，比如取货时间）<input id="fPriv"></label>
+  <label>Vinted 链接（同一件也在 Vinted 上架时填，自动同步会接管它的 Vinted 状态）<input id="fVinted" inputmode="url" placeholder="https://www.vinted.com/items/…"></label>
   <label id="spRow">成交价 ($)（只有你在卖家端看得到）<input id="fSoldPrice" type="number" min="0" step="1" inputmode="decimal"></label>
   <div class="two"><label>上架日期<input id="fListed" type="date"></label><label>售出日期<input id="fSoldAt" type="date"></label></div>
   <div><div class="hint" style="margin-bottom:6px">照片（第一张是封面）</div><div class="thumbs" id="thumbs"></div>
@@ -133,6 +134,8 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 const md=s=>s?(+s.slice(5,7))+"/"+(+s.slice(8,10)):"";
 let token="",data=null,sha="",editing=null,photos=[],busy=false,query="",chan="自提";
 const chanOf=i=>i.channel||"自提";
+const soldCh=i=>i.soldChannel||chanOf(i);
+const inChan=(i,c)=>c==="全部"||chanOf(i)===c||(c==="Vinted"&&!!i.vintedId);
 const SYN={"花":"植物","绿植":"植物","盆栽":"植物","草":"植物","肥":"肥料 液体肥","肥料":"肥","化肥":"肥","营养土":"土","植料":"土","营养液":"液体肥","灯":"灯泡 led","补光":"生长灯","水壶":"浇水壶","浇花":"浇水壶","浇水":"浇水壶","喷壶":"浇水壶","架子":"架","花架":"植物架","黑胶":"唱片","音乐":"唱片 唱片机","音响":"唱片机","播放器":"唱片机","家电":"电器","花瓶":"花瓶 瓶","摆件":"家居装饰","装饰":"家居装饰","热水壶":"电热水壶","隔断":"隔断帘","帘子":"隔断帘","窗帘":"隔断帘","屏风":"隔断帘","挡帘":"隔断帘","烧水":"电热水壶","保温杯":"保温壶","毛球":"去毛球器","酒瓶":"空酒瓶","土":"土 植料 珍珠岩","工具":"园艺套装","宜家":"ikea","绿萝":"pothos","免费送":"免费"};
 const norm=s=>String(s??"").toLowerCase().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\s,，。、;；:：()（）\-_/·.]+/g,"");
 function hay(i){return norm([i.code,i.name,i.category,i.condition,i.note,i.status,+i.price===0?"免费":""].join(" "))}
@@ -192,8 +195,8 @@ async function commit(msg,mutate){
 function render(){
   if(!data)return;
   const all=data.items||[];
-  const it=all.filter(i=>chan==="全部"||chanOf(i)===chan);
-  $("chans").innerHTML=["自提","Vinted","全部"].map(c=>`<button class="btn small${c===chan?" main":""}" data-ch="${c}">${c}（${c==="全部"?all.length:all.filter(i=>chanOf(i)===c).length}）</button>`).join("");
+  const it=all.filter(i=>inChan(i,chan));
+  $("chans").innerHTML=["自提","Vinted","全部"].map(c=>`<button class="btn small${c===chan?" main":""}" data-ch="${c}">${c}（${c==="全部"?all.length:all.filter(i=>inChan(i,c)).length}）</button>`).join("");
   const pend=all.filter(i=>i.shipStatus==="待寄出");
   $("ship").innerHTML=pend.length?`<div class="card" style="margin-top:12px;border-color:var(--terra)"><b style="color:var(--terra)">Vinted 待寄出 ${pend.length} 件</b>${pend.map(i=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.code)} ${esc(i.name)}</span><a href="${esc(i.vintedChatUrl||i.vintedUrl)}" target="_blank" rel="noopener" style="color:var(--terra);font-size:14px;white-space:nowrap">${i.vintedChatUrl?"打开运单聊天":"打开 Vinted"}</a></div>`).join("")}<span class="hint">点「打开运单聊天」→ 聊天页里的「Open QR code」就是运单；每天早上 Claude 也会发汇总好的待寄清单</span></div>`:"";
   const on=all.filter(i=>i.status==="在售"||i.status==="已预订");
@@ -203,8 +206,8 @@ function render(){
   const got=i=>i.soldPrice??i.price??0;
   const rev=Math.round(sold.reduce((s,i)=>s+(+got(i)||0),0)*100)/100,list=sold.reduce((s,i)=>s+(+i.price||0),0);
   $("sRev").textContent="$"+rev;
-  const byCat={};sold.forEach(i=>{const k=chanOf(i)+" · "+i.category;const c=byCat[k]||(byCat[k]={n:0,r:0});c.n++;c.r=Math.round((c.r+(+got(i)||0))*100)/100});
-  const byCh={};sold.forEach(i=>{const c=byCh[chanOf(i)]||(byCh[chanOf(i)]={n:0,r:0});c.n++;c.r+=+got(i)||0});
+  const byCat={};sold.forEach(i=>{const k=soldCh(i)+" · "+i.category;const c=byCat[k]||(byCat[k]={n:0,r:0});c.n++;c.r=Math.round((c.r+(+got(i)||0))*100)/100});
+  const byCh={};sold.forEach(i=>{const c=byCh[soldCh(i)]||(byCh[soldCh(i)]={n:0,r:0});c.n++;c.r+=+got(i)||0});
   $("ledgerBody").innerHTML=sold.length?`<p class="hint" style="margin:10px 0">共卖出 ${sold.length} 件，收入 $${rev}${list?`，相当于标价的 ${Math.round(rev/list*100)}%`:""}</p>`+
     Object.entries(byCh).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:2px solid var(--line)"><b>${esc(c)}（${v.n} 件）</b><b>$${Math.round(v.r*100)/100}</b></div>`).join("")+Object.entries(byCat).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(c)}（${v.n} 件）</span><b>$${v.r}</b></div>`).join("")+
     `<div style="margin-top:12px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))).map(i=>`<div class="row hint" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)}</span><span style="white-space:nowrap">$${esc(got(i))}${i.price!=null&&+got(i)!==+i.price?`（标价 $${esc(i.price)}）`:""}</span></div>`).join("")}</div>`
@@ -216,7 +219,7 @@ function render(){
     return `<div class="grp">${names[k]}（${rows.length}）</div>`+rows.map(i=>{const p=imgSrc((i.photos||[])[0]||"");
     return `<div class="arow">${p?`<img src="${esc(p)}" alt="">`:`<div class="th"></div>`}
     <div class="meta"><strong>${esc(i.code)} ${esc(i.name)}</strong>
-    <small>${i.price!=null?"$"+esc(i.price):"未定价"}${i.listedAt?" · 上架 "+esc(md(i.listedAt)):""}${i.soldAt?" · 售出 "+esc(md(i.soldAt)):""}${i.status==="已售出"&&i.soldPrice!=null&&+i.soldPrice!==+i.price?" · 成交 $"+esc(i.soldPrice):""}</small>${i.channel==="Vinted"?`<small>Vinted${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.privateNote?`<small style="color:var(--terra)">备注：${esc(i.privateNote)}</small>`:""}</div>
+    <small>${i.price!=null?"$"+esc(i.price):"未定价"}${i.listedAt?" · 上架 "+esc(md(i.listedAt)):""}${i.soldAt?" · 售出 "+esc(md(i.soldAt)):""}${i.status==="已售出"&&i.soldPrice!=null&&+i.soldPrice!==+i.price?" · 成交 $"+esc(i.soldPrice):""}</small>${i.channel!=="Vinted"&&i.vintedId?`<small>也在 Vinted${i.vintedPrice!=null?" $"+esc(i.vintedPrice):""}${i.soldChannel?" · 在 "+esc(i.soldChannel)+" 卖出":""}${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.channel==="Vinted"?`<small>Vinted${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.privateNote?`<small style="color:var(--terra)">备注：${esc(i.privateNote)}</small>`:""}</div>
     <div class="ctl"><select data-s="${esc(i.code)}" aria-label="状态">${STATUSES.map(s=>`<option${s===i.status?" selected":""}>${s}</option>`).join("")}</select>
     <button class="btn small" data-e="${esc(i.code)}">编辑</button></div></div>`}).join("")}).join("");
 }
@@ -224,7 +227,7 @@ function applyStatus(i,s){
   i.status=s;
   if(s==="在售"&&!i.listedAt)i.listedAt=today();
   if(s==="在售"&&!i.listedTs)i.listedTs=new Date().toISOString();
-  if(s==="已售出"){if(!i.soldAt)i.soldAt=today();if(i.soldPrice==null)i.soldPrice=i.price??null}else{i.soldAt=null;i.soldPrice=null}
+  if(s==="已售出"){if(!i.soldAt)i.soldAt=today();if(i.soldPrice==null)i.soldPrice=i.price??null}else{i.soldAt=null;i.soldPrice=null;delete i.soldChannel}
 }
 
 const PREFIX={"植物/园艺":"A","家居装饰":"H","电器/数码":"E","家具":"F","厨房":"K","服饰鞋包":"C","书/文具":"B","其他":"X"};
@@ -237,7 +240,7 @@ function openEdit(code){
   $("fStatus").innerHTML=STATUSES.map(s=>`<option${s===i.status?" selected":""}>${s}</option>`).join("");
   $("fCat").innerHTML=(i.category?"":`<option value="" selected disabled>请选择分类</option>`)+CATS.map(c=>`<option${c===i.category?" selected":""}>${c}</option>`).join("");
   $("fCode").value=i.code;$("fName").value=i.name||"";$("fPrice").value=i.price??"";$("fCond").value=i.condition||"";
-  $("fNote").value=i.note||"";$("fListed").value=i.listedAt||(editing?"":today());$("fSoldAt").value=i.soldAt||"";$("fSoldPrice").value=i.soldPrice??"";$("fPriv").value=i.privateNote||"";$("fPhotoLabel").value=i.photoLabel||"";$("spRow").hidden=i.status!=="已售出";
+  $("fNote").value=i.note||"";$("fListed").value=i.listedAt||(editing?"":today());$("fSoldAt").value=i.soldAt||"";$("fSoldPrice").value=i.soldPrice??"";$("fPriv").value=i.privateNote||"";$("fVinted").value=i.vintedUrl||"";$("fVinted").disabled=i.channel==="Vinted";$("fPhotoLabel").value=i.photoLabel||"";$("spRow").hidden=i.status!=="已售出";
   photos=[...(i.photos||[])];drawThumbs();$("formErr").textContent="";$("upMsg").textContent="";
   $("delBtn").hidden=!editing;$("delBtn").textContent="删除";$("delBtn").dataset.sure="";
   $("edit").showModal();
@@ -305,6 +308,7 @@ $("form").onsubmit=async e=>{
   const v=$("fPrice").value;
   const item={...(editing||{}),code,name:$("fName").value.trim(),status:$("fStatus").value,price:v===""?null:Number(v),category:$("fCat").value,
     condition:$("fCond").value.trim(),note:$("fNote").value.trim(),listedAt:$("fListed").value||null,soldAt:$("fSoldAt").value||null,photos:[...photos]};
+  if(item.channel!=="Vinted"){const vu=$("fVinted").value.trim(),vm=vu.match(/vinted\.[a-z.]+\/items\/(\d+)/);if(vm){item.vintedId=vm[1];item.vintedUrl="https://www.vinted.com/items/"+vm[1]}else if(!vu){delete item.vintedId;delete item.vintedUrl;delete item.vintedPrice}else{$("formErr").textContent="Vinted 链接格式不对，应该是 vinted.com/items/数字";return}}
   const pv=$("fPriv").value.trim();if(pv)item.privateNote=pv;else delete item.privateNote;
   const pl=$("fPhotoLabel").value.trim();if(pl)item.photoLabel=pl;else delete item.photoLabel;
   item.listedTs=(editing&&editing.listedTs)||(item.status==="在售"&&item.listedAt?new Date().toISOString():undefined);if(!item.listedTs)delete item.listedTs;
