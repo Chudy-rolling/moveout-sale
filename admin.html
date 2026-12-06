@@ -195,7 +195,7 @@ function render(){
   const it=all.filter(i=>chan==="全部"||chanOf(i)===chan);
   $("chans").innerHTML=["自提","Vinted","全部"].map(c=>`<button class="btn small${c===chan?" main":""}" data-ch="${c}">${c}（${c==="全部"?all.length:all.filter(i=>chanOf(i)===c).length}）</button>`).join("");
   const pend=all.filter(i=>i.shipStatus==="待寄出");
-  $("ship").innerHTML=pend.length?`<div class="card" style="margin-top:12px;border-color:var(--terra)"><b style="color:var(--terra)">Vinted 待寄出 ${pend.length} 件</b>${pend.map(i=>`<div class="row" style="justify-content:space-between"><span>${esc(i.code)} ${esc(i.name)}</span><a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:var(--terra);font-size:14px">打开 Vinted</a></div>`).join("")}<span class="hint">二维码在 Vinted「My orders → In progress」里，或看 Claude 每天发的待寄清单</span></div>`:"";
+  $("ship").innerHTML=pend.length?`<div class="card" style="margin-top:12px;border-color:var(--terra)"><b style="color:var(--terra)">Vinted 待寄出 ${pend.length} 件</b>${pend.map(i=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.code)} ${esc(i.name)}</span><a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:var(--terra);font-size:14px;white-space:nowrap">打开 Vinted</a></div>`).join("")}<span class="hint">二维码在 Vinted「My orders → In progress」里，或看 Claude 每天发的待寄清单</span></div>`:"";
   const on=all.filter(i=>i.status==="在售"||i.status==="已预订");
   $("sOn").textContent=on.length;$("sSold").textContent=all.filter(i=>i.status==="已售出").length;
   $("sVal").textContent="$"+on.reduce((s,i)=>s+(+i.price||0),0);
@@ -207,7 +207,7 @@ function render(){
   const byCh={};sold.forEach(i=>{const c=byCh[chanOf(i)]||(byCh[chanOf(i)]={n:0,r:0});c.n++;c.r+=+got(i)||0});
   $("ledgerBody").innerHTML=sold.length?`<p class="hint" style="margin:10px 0">共卖出 ${sold.length} 件，收入 $${rev}${list?`，相当于标价的 ${Math.round(rev/list*100)}%`:""}</p>`+
     Object.entries(byCh).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:2px solid var(--line)"><b>${esc(c)}（${v.n} 件）</b><b>$${Math.round(v.r*100)/100}</b></div>`).join("")+Object.entries(byCat).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(c)}（${v.n} 件）</span><b>$${v.r}</b></div>`).join("")+
-    `<div style="margin-top:12px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))).map(i=>`<div class="row hint" style="justify-content:space-between"><span>${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)}</span><span>$${esc(got(i))}${i.price!=null&&+got(i)!==+i.price?`（标价 $${esc(i.price)}）`:""}</span></div>`).join("")}</div>`
+    `<div style="margin-top:12px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))).map(i=>`<div class="row hint" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)}</span><span style="white-space:nowrap">$${esc(got(i))}${i.price!=null&&+got(i)!==+i.price?`（标价 $${esc(i.price)}）`:""}</span></div>`).join("")}</div>`
     :`<p class="hint">还没有卖出的东西。</p>`;
   const groups=[["已预订"],["在售"],["待上架"],["已售出","送人/自留"]];
   const names=["已预订","在售","待上架","已售出 / 送人"];
