@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#18241d;--mute:#5d6b62;--leaf:#1d4a33;--leafInk:#f1f7f2;--sage:#eef4ee;--line:#dbe5dc;--terra:#d85f35;--card:#fff;--warn:#a32d2d}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1a14;--ink:#e6efe8;--mute:#9fb1a5;--leaf:#173a28;--sage:#18261e;--line:#2a3a30;--terra:#e8794f;--card:#142019;--warn:#f09595}}
+:root{--bg:#fff;--ink:#18241d;--mute:#5d6b62;--leaf:#1d4a33;--leafInk:#f1f7f2;--sage:#eef4ee;--line:#dbe5dc;--terra:#d85f35;--pos:#1d4a33;--card:#fff;--warn:#a32d2d}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a14;--ink:#e6efe8;--mute:#9fb1a5;--leaf:#173a28;--sage:#18261e;--line:#2a3a30;--terra:#e8794f;--pos:#5fb88a;--card:#142019;--warn:#f09595}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif}
 h1,h2{font-family:"Noto Serif SC",serif;line-height:1.15;margin:0}
@@ -47,6 +47,26 @@ dialog::backdrop{background:rgba(10,20,14,.55)}
 .thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .err{color:var(--warn);font-size:14px}
 .hint{font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;background:var(--sage);border-radius:12px;padding:4px;margin-top:16px;gap:4px}
+.seg button{border:0;background:none;font:inherit;font-weight:500;padding:8px 22px;border-radius:9px;color:var(--mute);cursor:pointer;min-height:40px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--sage);border-radius:12px;padding:12px 14px}.kpi b{display:block;font-size:24px;line-height:1.2}.kpi span{font-size:13px;color:var(--mute)}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.dcard h3{font-size:16px;margin:0 0 4px}.dcard .hint{margin:0 0 12px}
+.stack{display:flex;height:34px;border-radius:9px;overflow:hidden;gap:2px}
+.stack div{display:flex;align-items:center;padding:0 10px;color:#fff;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:var(--sage);border-radius:7px;overflow:hidden}.bar .t div{height:100%;border-radius:7px;background:var(--pos)}
+.bar b{text-align:right}
+.dumb{display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:4px 10px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.dumb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dumb .v{text-align:right;white-space:nowrap}
+.dumb .tr{grid-column:1/-1;position:relative;height:10px;background:var(--sage);border-radius:5px}
+.dumb .tr .l{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);z-index:1}
+.dumb .tr .s{position:absolute;top:0;bottom:0;left:0;border-radius:5px;background:var(--terra)}
+.dumb .tr .s.up{background:var(--pos)}
+
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
@@ -77,11 +97,14 @@ dialog::backdrop{background:rgba(10,20,14,.55)}
       <a href="./" style="color:var(--mute);font-size:14px">查看买家页 →</a>
       <div class="row"><button class="btn" id="shopBtn">卖家信息</button><button class="btn" id="reload">刷新</button><button class="btn main" id="addBtn">＋ 新增物品</button></div>
     </div>
+    <div class="seg" id="views" role="tablist"><button data-v="items" class="on">物品</button><button data-v="money">收入</button></div>
+    <div id="itemsView">
     <div class="row" id="chans" style="margin-top:14px"></div>
     <div id="ship"></div>
     <input id="q" type="search" placeholder="搜索编号、名称、描述…" autocomplete="off" aria-label="搜索物品" style="margin-top:14px">
     <div class="list" id="list"></div>
-    <details class="card" id="ledger" style="margin-top:22px"><summary style="cursor:pointer;font-weight:500">收入明细</summary><div id="ledgerBody"></div></details>
+    </div>
+    <div id="moneyView" hidden><div id="ledgerBody"></div></div>
     <p class="hint" style="margin-top:22px">改状态会自动记日期：改成「在售」记上架日期，改成「已售出」记售出日期。每次保存后，买家页约 1 分钟更新。小红书图需要更新时，跟 Claude 说「出图」。</p>
     <p class="hint"><button class="btn small" id="logout">退出登录</button></p>
   </section>
@@ -205,13 +228,41 @@ function render(){
   const sold=all.filter(i=>i.status==="已售出");
   const got=i=>i.soldPrice??i.price??0;
   const rev=Math.round(sold.reduce((s,i)=>s+(+got(i)||0),0)*100)/100,list=sold.reduce((s,i)=>s+(+i.price||0),0);
-  $("sRev").textContent="$"+rev;
-  const byCat={};sold.forEach(i=>{const k=soldCh(i)+" · "+i.category;const c=byCat[k]||(byCat[k]={n:0,r:0});c.n++;c.r=Math.round((c.r+(+got(i)||0))*100)/100});
-  const byCh={};sold.forEach(i=>{const c=byCh[soldCh(i)]||(byCh[soldCh(i)]={n:0,r:0});c.n++;c.r+=+got(i)||0});
-  $("ledgerBody").innerHTML=sold.length?`<p class="hint" style="margin:10px 0">共卖出 ${sold.length} 件，收入 $${rev}${list?`，相当于标价的 ${Math.round(rev/list*100)}%`:""}</p>`+
-    Object.entries(byCh).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:2px solid var(--line)"><b>${esc(c)}（${v.n} 件）</b><b>$${Math.round(v.r*100)/100}</b></div>`).join("")+Object.entries(byCat).map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(c)}（${v.n} 件）</span><b>$${v.r}</b></div>`).join("")+
-    `<div style="margin-top:12px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))).map(i=>`<div class="row hint" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)}</span><span style="white-space:nowrap">$${esc(got(i))}${i.price!=null&&+got(i)!==+i.price?`（标价 $${esc(i.price)}）`:""}</span></div>`).join("")}</div>`
-    :`<p class="hint">还没有卖出的东西。</p>`;
+  $("sRev").textContent="$"+(Number.isInteger(rev)?rev:rev.toFixed(2));
+  const r2=x=>Math.round(x*100)/100,$m=x=>"$"+(Number.isInteger(+x)?+x:(+x).toFixed(2));
+  const CH={"自提":"var(--pos)","Vinted":"#0d7f8a"};
+  const sum=(arr)=>arr.reduce((t,i)=>t+(+got(i)||0),0);
+  const byCh={};sold.forEach(i=>(byCh[soldCh(i)]??=[]).push(i));
+  const byCat={};sold.forEach(i=>(byCat[i.category||"其他"]??=[]).push(i));
+  const priced=sold.filter(i=>i.price!=null&&+i.price>0);
+  const diff=priced.filter(i=>+got(i)!==+i.price).sort((a,b)=>(got(a)/a.price)-(got(b)/b.price));
+  const cut=r2(priced.reduce((t,i)=>t+Math.max(0,+i.price-(+got(i)||0)),0));
+  const pct=list?Math.round(rev/list*100):null;
+  const chs=Object.entries(byCh).map(([c,v])=>[c,v.length,r2(sum(v))]).sort((a,b)=>b[2]-a[2]);
+  const cats=Object.entries(byCat).map(([c,v])=>[c,v.length,r2(sum(v)),[...new Set(v.map(soldCh))]]).sort((a,b)=>b[2]-a[2]);
+  const maxCat=Math.max(...cats.map(c=>c[2]),1);
+  const top=Math.max(...priced.map(i=>Math.max(+i.price,+got(i)||0)),1);
+  $("ledgerBody").innerHTML=sold.length?`
+  <div class="kpis">
+    <div class="kpi"><b>${$m(rev)}</b><span>已售收入</span></div>
+    <div class="kpi"><b>${sold.length} 件</b><span>已售出</span></div>
+    <div class="kpi"><b>${$m(r2(rev/sold.length))}</b><span>平均每件</span></div>
+    <div class="kpi"><b>${pct!=null?pct+"%":"–"}</b><span>成交价 / 标价</span></div>
+  </div>
+  <div class="dcard"><h3>渠道占比</h3><p class="hint">按收入算，括号里是件数</p>
+    <div class="stack">${chs.map(([c,n,r])=>`<div style="flex:${r||.01};background:${CH[c]||"var(--terra)"}">${Math.round(r/rev*100)}%</div>`).join("")}</div>
+    <div class="legend">${chs.map(([c,n,r])=>`<span><i style="background:${CH[c]||"var(--terra)"}"></i>${esc(c)} <b>${$m(r)}</b>（${n} 件）</span>`).join("")}</div>
+  </div>
+  <div class="dcard"><h3>分类收入</h3><p class="hint">从高到低</p>
+    <div class="bars">${cats.map(([c,n,r,cs])=>`<div class="bar"><span>${esc(c.split("/")[0])}</span><div class="t"><div style="width:${r/maxCat*100}%"></div></div><b>${$m(r)}</b></div><div class="hint" style="margin:-6px 0 2px 6.2em">${n} 件 · ${cs.map(esc).join(" / ")}</div>`).join("")}</div>
+  </div>
+  <div class="dcard"><h3>标价 vs 成交价</h3>
+    <p class="hint">${priced.length-diff.length} 件按标价卖出${diff.length?`，${diff.length} 件价格有变动`:""}${cut?`，砍价一共少收 ${$m(cut)}`:""}</p>
+    ${diff.length?`<div>${diff.map(i=>{const g=+got(i)||0,up=g>+i.price;return `<div class="dumb"><span class="n">${esc(i.code)} ${esc(i.name)}</span><span class="v">${$m(i.price)} → <b style="color:${up?"var(--pos)":"var(--terra)"}">${$m(g)}</b> <span class="hint">${up?"+":""}${Math.round((g/i.price-1)*100)}%</span></span><div class="tr"><div class="l" style="left:${i.price/top*100}%"></div><div class="s${up?" up":""}" style="width:${g/top*100}%"></div></div></div>`}).join("")}</div>
+    <div class="legend"><span><i style="background:var(--terra)"></i>低于标价</span><span><i style="background:var(--pos)"></i>高于标价</span><span><i style="background:var(--ink);width:3px"></i>标价位置</span></div>`:""}
+  </div>
+  <details class="dcard"><summary style="cursor:pointer;font-weight:500">售出清单（${sold.length}）</summary><div style="margin-top:10px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))||a.code.localeCompare(b.code)).map(i=>`<div class="row hint" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)} · ${esc(soldCh(i))}</span><span style="white-space:nowrap">${$m(got(i))}</span></div>`).join("")}</div></details>`
+    :`<p class="hint" style="margin-top:16px">还没有卖出的东西。</p>`;
   const groups=[["已预订"],["在售"],["待上架"],["已售出","送人/自留"]];
   const names=["已预订","在售","待上架","已售出 / 送人"];
   $("list").innerHTML=groups.map((g,k)=>{const rows=search(it.filter(i=>g.includes(i.status)),query).sort((a,b)=>a.code.localeCompare(b.code));
@@ -265,6 +316,7 @@ $("file").onchange=async e=>{
   $("upMsg").textContent="";
 };
 document.addEventListener("click",e=>{
+  const vb=e.target.closest("[data-v]");if(vb){const m=vb.dataset.v==="money";$("itemsView").hidden=m;$("moneyView").hidden=!m;document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b===vb));return}
   const ch=e.target.closest("[data-ch]");if(ch){chan=ch.dataset.ch;render();return}
   const t=e.target.closest("[data-e],[data-k]");if(!t)return;
   if(t.dataset.e)openEdit(t.dataset.e);else{photos.splice(+t.dataset.k,1);drawThumbs()}
