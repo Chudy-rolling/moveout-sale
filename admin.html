@@ -235,13 +235,10 @@ function render(){
   const byCh={};sold.forEach(i=>(byCh[soldCh(i)]??=[]).push(i));
   const byCat={};sold.forEach(i=>(byCat[i.category||"其他"]??=[]).push(i));
   const priced=sold.filter(i=>i.price!=null&&+i.price>0);
-  const diff=priced.filter(i=>+got(i)!==+i.price).sort((a,b)=>(got(a)/a.price)-(got(b)/b.price));
-  const cut=r2(priced.reduce((t,i)=>t+Math.max(0,+i.price-(+got(i)||0)),0));
   const pct=list?Math.round(rev/list*100):null;
   const chs=Object.entries(byCh).map(([c,v])=>[c,v.length,r2(sum(v))]).sort((a,b)=>b[2]-a[2]);
   const cats=Object.entries(byCat).map(([c,v])=>[c,v.length,r2(sum(v)),[...new Set(v.map(soldCh))]]).sort((a,b)=>b[2]-a[2]);
   const maxCat=Math.max(...cats.map(c=>c[2]),1);
-  const top=Math.max(...priced.map(i=>Math.max(+i.price,+got(i)||0)),1);
   $("ledgerBody").innerHTML=sold.length?`
   <div class="kpis">
     <div class="kpi"><b>${$m(rev)}</b><span>已售收入</span></div>
@@ -255,11 +252,6 @@ function render(){
   </div>
   <div class="dcard"><h3>分类收入</h3><p class="hint">从高到低</p>
     <div class="bars">${cats.map(([c,n,r,cs])=>`<div class="bar"><span>${esc(c.split("/")[0])}</span><div class="t"><div style="width:${r/maxCat*100}%"></div></div><b>${$m(r)}</b></div><div class="hint" style="margin:-6px 0 2px 6.2em">${n} 件 · ${cs.map(esc).join(" / ")}</div>`).join("")}</div>
-  </div>
-  <div class="dcard"><h3>标价 vs 成交价</h3>
-    <p class="hint">${priced.length-diff.length} 件按标价卖出${diff.length?`，${diff.length} 件价格有变动`:""}${cut?`，砍价一共少收 ${$m(cut)}`:""}</p>
-    ${diff.length?`<div>${diff.map(i=>{const g=+got(i)||0,up=g>+i.price;return `<div class="dumb"><span class="n">${esc(i.code)} ${esc(i.name)}</span><span class="v">${$m(i.price)} → <b style="color:${up?"var(--pos)":"var(--terra)"}">${$m(g)}</b> <span class="hint">${up?"+":""}${Math.round((g/i.price-1)*100)}%</span></span><div class="tr"><div class="l" style="left:${i.price/top*100}%"></div><div class="s${up?" up":""}" style="width:${g/top*100}%"></div></div></div>`}).join("")}</div>
-    <div class="legend"><span><i style="background:var(--terra)"></i>低于标价</span><span><i style="background:var(--pos)"></i>高于标价</span><span><i style="background:var(--ink);width:3px"></i>标价位置</span></div>`:""}
   </div>
   <details class="dcard"><summary style="cursor:pointer;font-weight:500">售出清单（${sold.length}）</summary><div style="margin-top:10px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))||a.code.localeCompare(b.code)).map(i=>`<div class="row hint" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)} · ${esc(soldCh(i))}</span><span style="white-space:nowrap">${$m(got(i))}</span></div>`).join("")}</div></details>`
     :`<p class="hint" style="margin-top:16px">还没有卖出的东西。</p>`;
