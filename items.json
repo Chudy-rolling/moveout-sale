@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-06T22:52:32.387Z",
+  "updated": "2026-12-07",
   "coverPicks": [
    "A10",
    "A02",
@@ -598,7 +598,7 @@
   {
    "code": "V07",
    "name": "Plush hat",
-   "status": "在售",
+   "status": "已售出",
    "price": 2,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -608,8 +608,11 @@
    "vintedUrl": "https://www.vinted.com/items/11089743251",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-06",
+   "soldPrice": 2,
+   "shipStatus": "待寄出",
+   "soldChannel": "Vinted",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a24dc7-db2f-73b4-97ca-288462dc1429"
   },
   {
    "code": "V08",
