@@ -157,7 +157,9 @@
     "img/A09.jpg"
    ],
    "soldPrice": null,
-   "listedTs": "2026-11-25T15:15:00-05:00"
+   "listedTs": "2026-11-25T15:15:00-05:00",
+   "fbTitle": "12W full-spectrum LED grow light bulb",
+   "fbPrice": 5
   },
   {
    "code": "A10",
@@ -174,7 +176,9 @@
     "img/A10-2.jpg"
    ],
    "soldPrice": null,
-   "listedTs": "2026-11-25T15:15:00-05:00"
+   "listedTs": "2026-11-25T15:15:00-05:00",
+   "fbTitle": "5-Tier Wooden Plant Stand with Wheels",
+   "fbPrice": 15
   },
   {
    "code": "A11",
@@ -266,7 +270,9 @@
    ],
    "soldPrice": null,
    "listedTs": "2026-11-25T21:30:00-05:00",
-   "short": "凹凸点纹玻璃花瓶"
+   "short": "凹凸点纹玻璃花瓶",
+   "fbTitle": "Glass Vase",
+   "fbPrice": 5
   },
   {
    "code": "H02",
@@ -283,7 +289,9 @@
    ],
    "soldPrice": null,
    "listedTs": "2026-11-25T21:30:00-05:00",
-   "short": "焦糖釉复古陶瓷壶"
+   "short": "焦糖釉复古陶瓷壶",
+   "fbTitle": "Vintage Caramel Glaze Ceramic Pitcher Vase",
+   "fbPrice": 15
   },
   {
    "code": "H03",
@@ -391,7 +399,9 @@
    ],
    "soldPrice": 3,
    "listedTs": "2026-11-25T21:30:00-05:00",
-   "privateNote": "FB"
+   "privateNote": "FB",
+   "fbTitle": "Electric Fabric Shaver",
+   "fbPrice": 3
   },
   {
    "code": "H05",
@@ -441,7 +451,9 @@
     "img/X01-mx9h0w6e.jpg"
    ],
    "listedTs": "2026-12-04T21:03:58.153Z",
-   "soldPrice": null
+   "soldPrice": null,
+   "fbTitle": "Embark Portable Folding Camping Chair",
+   "fbPrice": 8
   },
   {
    "code": "X02",

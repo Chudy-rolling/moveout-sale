@@ -162,7 +162,7 @@ const md=s=>s?(+s.slice(5,7))+"/"+(+s.slice(8,10)):"";
 let token="",data=null,sha="",editing=null,photos=[],busy=false,query="",chan="自提";
 const chanOf=i=>i.channel||"自提";
 const soldCh=i=>i.soldChannel||chanOf(i);
-const inChan=(i,c)=>c==="全部"||chanOf(i)===c||(c==="Vinted"&&!!i.vintedId);
+const inChan=(i,c)=>c==="全部"||chanOf(i)===c||(c==="Vinted"&&!!i.vintedId)||(c==="FB"&&!!i.fbTitle);
 const SYN={"花":"植物","绿植":"植物","盆栽":"植物","草":"植物","肥":"肥料 液体肥","肥料":"肥","化肥":"肥","营养土":"土","植料":"土","营养液":"液体肥","灯":"灯泡 led","补光":"生长灯","水壶":"浇水壶","浇花":"浇水壶","浇水":"浇水壶","喷壶":"浇水壶","架子":"架","花架":"植物架","黑胶":"唱片","音乐":"唱片 唱片机","音响":"唱片机","播放器":"唱片机","家电":"电器","花瓶":"花瓶 瓶","摆件":"家居装饰","装饰":"家居装饰","热水壶":"电热水壶","隔断":"隔断帘","帘子":"隔断帘","窗帘":"隔断帘","屏风":"隔断帘","挡帘":"隔断帘","烧水":"电热水壶","保温杯":"保温壶","毛球":"去毛球器","酒瓶":"空酒瓶","土":"土 植料 珍珠岩","工具":"园艺套装","宜家":"ikea","绿萝":"pothos","免费送":"免费"};
 const norm=s=>String(s??"").toLowerCase().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\s,，。、;；:：()（）\-_/·.]+/g,"");
 function hay(i){return norm([i.code,i.name,i.category,i.condition,i.note,i.status,+i.price===0?"免费":""].join(" "))}
@@ -223,7 +223,7 @@ function render(){
   if(!data)return;
   const all=data.items||[];
   const it=all.filter(i=>inChan(i,chan));
-  $("chans").innerHTML=["自提","Vinted","全部"].map(c=>`<button class="btn small${c===chan?" main":""}" data-ch="${c}">${c}（${c==="全部"?all.length:all.filter(i=>inChan(i,c)).length}）</button>`).join("");
+  $("chans").innerHTML=["自提","Vinted","FB","全部"].map(c=>`<button class="btn small${c===chan?" main":""}" data-ch="${c}">${c}（${c==="全部"?all.length:all.filter(i=>inChan(i,c)).length}）</button>`).join("");
   const ls=data.shop&&data.shop.lastSync,lt=ls?new Date(ls):null,hrs=lt?(Date.now()-lt)/36e5:1e9;
   $("sync").innerHTML=`<div class="sync${hrs>26?" stale":""}">${lt?`Vinted 上次同步：${lt.getMonth()+1}/${lt.getDate()} ${String(lt.getHours()).padStart(2,"0")}:${String(lt.getMinutes()).padStart(2,"0")}`:"Vinted 还没有同步记录"}${hrs>26?` · 已超过一天没同步，Mac 可能在睡眠或 Claude App 没开，跟 Claude 说「同步 Vinted」`:""}</div>`;
   const pend=all.filter(i=>i.shipStatus==="待寄出");
@@ -268,7 +268,7 @@ function render(){
     return `<div class="grp">${names[k]}（${rows.length}）</div>`+rows.map(i=>{const p=imgSrc((i.photos||[])[0]||"");
     return `<div class="arow">${p?`<img src="${esc(p)}" alt="">`:`<div class="th"></div>`}
     <div class="meta"><strong>${esc(i.code)} ${esc(i.name)}</strong>
-    <small>${i.price!=null?"$"+esc(i.price):"未定价"}${i.listedAt?" · 上架 "+esc(md(i.listedAt)):""}${i.soldAt?" · 售出 "+esc(md(i.soldAt)):""}${i.status==="已售出"&&i.soldPrice!=null&&+i.soldPrice!==+i.price?" · 成交 $"+esc(i.soldPrice):""}</small>${i.channel!=="Vinted"&&i.vintedId?`<small>也在 Vinted${i.vintedPrice!=null?" $"+esc(i.vintedPrice):""}${i.soldChannel?" · 在 "+esc(i.soldChannel)+" 卖出":""}${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.channel==="Vinted"?`<small>Vinted${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.privateNote?`<small style="color:var(--terra)">备注：${esc(i.privateNote)}</small>`:""}</div>
+    <small>${i.price!=null?"$"+esc(i.price):"未定价"}${i.listedAt?" · 上架 "+esc(md(i.listedAt)):""}${i.soldAt?" · 售出 "+esc(md(i.soldAt)):""}${i.status==="已售出"&&i.soldPrice!=null&&+i.soldPrice!==+i.price?" · 成交 $"+esc(i.soldPrice):""}</small>${i.channel!=="Vinted"&&i.vintedId?`<small>也在 Vinted${i.vintedPrice!=null?" $"+esc(i.vintedPrice):""}${i.soldChannel?" · 在 "+esc(i.soldChannel)+" 卖出":""}${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.channel==="Vinted"?`<small>Vinted${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.fbTitle?`<small>也在 FB${i.fbPrice!=null&&+i.fbPrice!==+i.price?" $"+esc(i.fbPrice):""}${i.soldChannel==="FB"?" · 在 FB 卖出":""} · <a href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener" style="color:inherit">我的 FB 交易帖</a></small>`:""}${i.privateNote?`<small style="color:var(--terra)">备注：${esc(i.privateNote)}</small>`:""}</div>
     <div class="ctl"><select data-s="${esc(i.code)}" aria-label="状态">${STATUSES.map(s=>`<option${s===i.status?" selected":""}>${s}</option>`).join("")}</select>
     <button class="btn small" data-e="${esc(i.code)}">编辑</button></div></div>`}).join("")}).join("");
 }
