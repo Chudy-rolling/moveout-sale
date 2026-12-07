@@ -47,6 +47,9 @@ dialog::backdrop{background:rgba(10,20,14,.55)}
 .thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .err{color:var(--warn);font-size:14px}
 .hint{font-size:13px;color:var(--mute)}
+.sync{margin-top:14px;font-size:14px;padding:10px 14px;border-radius:10px;background:var(--sage);color:var(--mute)}
+.sync.stale{background:#fdf1d6;color:#7a4b00;border:1px solid #e9c46a}
+@media(prefers-color-scheme:dark){.sync.stale{background:#3a2e12;color:#f3cf7a;border-color:#6b5420}}
 .seg{display:inline-flex;background:var(--sage);border-radius:12px;padding:4px;margin-top:16px;gap:4px}
 .seg button{border:0;background:none;font:inherit;font-weight:500;padding:8px 22px;border-radius:9px;color:var(--mute);cursor:pointer;min-height:40px}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -99,6 +102,7 @@ dialog::backdrop{background:rgba(10,20,14,.55)}
     </div>
     <div class="seg" id="views" role="tablist"><button data-v="items" class="on">物品</button><button data-v="money">收入</button></div>
     <div id="itemsView">
+    <div id="sync"></div>
     <div class="row" id="chans" style="margin-top:14px"></div>
     <div id="ship"></div>
     <input id="q" type="search" placeholder="搜索编号、名称、描述…" autocomplete="off" aria-label="搜索物品" style="margin-top:14px">
@@ -220,6 +224,8 @@ function render(){
   const all=data.items||[];
   const it=all.filter(i=>inChan(i,chan));
   $("chans").innerHTML=["自提","Vinted","全部"].map(c=>`<button class="btn small${c===chan?" main":""}" data-ch="${c}">${c}（${c==="全部"?all.length:all.filter(i=>inChan(i,c)).length}）</button>`).join("");
+  const ls=data.shop&&data.shop.lastSync,lt=ls?new Date(ls):null,hrs=lt?(Date.now()-lt)/36e5:1e9;
+  $("sync").innerHTML=`<div class="sync${hrs>26?" stale":""}">${lt?`Vinted 上次同步：${lt.getMonth()+1}/${lt.getDate()} ${String(lt.getHours()).padStart(2,"0")}:${String(lt.getMinutes()).padStart(2,"0")}`:"Vinted 还没有同步记录"}${hrs>26?` · 已超过一天没同步，Mac 可能在睡眠或 Claude App 没开，跟 Claude 说「同步 Vinted」`:""}</div>`;
   const pend=all.filter(i=>i.shipStatus==="待寄出");
   $("ship").innerHTML=pend.length?`<div class="card" style="margin-top:12px;border-color:var(--terra)"><b style="color:var(--terra)">Vinted 待寄出 ${pend.length} 件</b>${pend.map(i=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.code)} ${esc(i.name)}</span><a href="${esc(i.vintedChatUrl||i.vintedUrl)}" target="_blank" rel="noopener" style="color:var(--terra);font-size:14px;white-space:nowrap">${i.vintedChatUrl?"打开运单聊天":"打开 Vinted"}</a></div>`).join("")}<span class="hint">点「打开运单聊天」→ 聊天页里的「Open QR code」就是运单；每天早上 Claude 也会发汇总好的待寄清单</span></div>`:"";
   const on=all.filter(i=>i.status==="在售"||i.status==="已预订");
