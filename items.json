@@ -461,7 +461,7 @@
    "vintedUrl": "https://www.vinted.com/items/11099925216",
    "vintedPrice": 1.5,
    "vintedChatUrl": "https://www.vinted.com/inbox/01a24790-6b07-75bf-9e61-6831534147d0",
-   "shipStatus": "待寄出",
+   "shipStatus": "已寄出",
    "soldChannel": "Vinted"
   },
   {
@@ -610,7 +610,7 @@
    "listedAt": null,
    "soldAt": "2026-12-06",
    "soldPrice": 2,
-   "shipStatus": "待寄出",
+   "shipStatus": "已寄出",
    "soldChannel": "Vinted",
    "vintedChatUrl": "https://www.vinted.com/inbox/01a24dc7-db2f-73b4-97ca-288462dc1429"
   },
@@ -921,7 +921,7 @@
    "listedAt": null,
    "soldAt": "2026-12-06",
    "soldPrice": 8,
-   "shipStatus": "待寄出",
+   "shipStatus": "已寄出",
    "vintedChatUrl": "https://www.vinted.com/inbox/01a2489b-8064-7160-9eb1-298eaf2e13cb"
   },
   {
@@ -975,7 +975,7 @@
    "listedAt": null,
    "soldAt": "2026-12-06",
    "soldPrice": 2.8,
-   "shipStatus": "待寄出",
+   "shipStatus": "已寄出",
    "vintedChatUrl": "https://www.vinted.com/inbox/01a248c5-1769-7be0-9ab2-71faa541ef95"
   },
   {
