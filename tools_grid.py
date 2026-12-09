@@ -1,5 +1,5 @@
 # 模版3「格子海报」（草稿）：6×7 浅色网格 + 少数红格 + 一格一个大字 + 闲置抠图随机落格、跨格线
-# 用法：python3 tools_grid.py OUT_DIR CODE1,CODE2,... [--seed 7] [--words "宜家专场|现在预订"]
+# 用法：python3 tools_grid.py OUT_DIR CODE1,CODE2,... [--seed 7] [--words "宜家专场|现在预订"] [--reds 3] [--noprice]
 import sys, os, json, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -12,6 +12,9 @@ def opt(name, default):
     return default
 seed = int(opt('--seed', '7'))
 words = opt('--words', '宜家专场|现在预订').split('|')
+nred = int(opt('--reds', '3'))  # 红格数量，只放在物品身后，不单独占空格
+noprice = '--noprice' in args
+if noprice: args.remove('--noprice')
 codes = args[0].split(',')
 data = json.load(open(os.path.join(repo, 'items.json')))
 items = {i['code']: i for i in data['items']}
@@ -40,17 +43,7 @@ for wd, p in zip(words, paths):
 text_cells = {(2, 3), (2, 4), (2, 5)}       # 英文小标语占的格子
 rng = random.Random(seed)
 free = [(r, c) for r in range(ROWS) for c in range(COLS) if (r, c) not in chars and (r, c) not in text_cells]
-reds = set(rng.sample(free, 6))
-
-# 画格子
-for r in range(ROWS):
-    for c in range(COLS):
-        d.rectangle(box(r, c), fill=RED if (r, c) in reds else CELL)
-fz = F(FC, 112)
-for (r, c), ch in chars.items():
-    x0, y0, x1, y1 = box(r, c); d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 4 * S), ch, font=fz, fill=RED, anchor='mm')
-x0, y0, _, _ = box(2, 3)
-d.multiline_text((x0 + 10 * S, y0 + 16 * S), 'IKEA pieces from a\ngraduate moving home.\nPre-order now,\npick up from 1/20.', font=F(FB, 30), fill=RED, spacing=4 * S)
+reds = set()
 
 # 物品：大件先放，随机找一块全空的位置
 SPAN = {'F02': (2, 2), 'F03': (2, 1), 'H10': (2, 1)}
@@ -69,6 +62,25 @@ for k in order:
         for j in range(w): used.add((r + i, c + j)); itemcells.add((r + i, c + j))
     placed.append((k, r, c, h, w))
 
+# 红格：随机挑几件物品，把它们脚下的一格涂红，红色只当物品的背景
+def reddish(k):  # 本身是红色的物品（如红置物架）放红格上会糊掉，跳过
+    import numpy as np
+    a = np.asarray(Image.open(os.path.join(repo, 'img', 'cut', k + '.png')).convert('RGBA')).astype(int)
+    m = a[:, :, 3] > 128; r_, g_, b_ = (a[:, :, i][m].mean() for i in range(3))
+    return r_ > g_ + 40 and r_ > b_ + 40
+cand = [p for p in placed if not reddish(p[0])]
+for k, r, c, h, w in rng.sample(cand, min(nred, len(cand))):
+    reds.add((r + h - 1, c + w - 1) if w > 1 and rng.random() < .5 else (r + h - 1, c))
+# 画格子
+for r in range(ROWS):
+    for c in range(COLS):
+        d.rectangle(box(r, c), fill=RED if (r, c) in reds else CELL)
+fz = F(FC, 112)
+for (r, c), ch in chars.items():
+    x0, y0, x1, y1 = box(r, c); d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 4 * S), ch, font=fz, fill=RED, anchor='mm')
+x0, y0, _, _ = box(2, 3)
+d.multiline_text((x0 + 10 * S, y0 + 16 * S), 'IKEA pieces from a\ngraduate moving home.\nPre-order now,\npick up from 1/20.', font=F(FB, 30), fill=RED, spacing=4 * S)
+
 lab = F(FS, 19)
 for k, r, c, h, w in sorted(placed, key=lambda t: t[1]):
     im = Image.open(os.path.join(repo, 'img', 'cut', k + '.png'))
@@ -81,7 +93,7 @@ for k, r, c, h, w in sorted(placed, key=lambda t: t[1]):
     sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).ellipse([px + im.width * .15, py + im.height - 10 * S, px + im.width * .85, py + im.height + 8 * S], fill=60)
     img.paste((90, 100, 120), (0, 0), sh.filter(ImageFilter.GaussianBlur(6 * S)))
     img.paste(im, (px, py), im)
-for k, r, c, h, w in placed:  # 价签最后画，不会被别的物品盖住
+for k, r, c, h, w in ([] if noprice else placed):  # 价签最后画，不会被别的物品盖住
     x0, y0, x1, y1 = box(r, c, h, w)
     p = items[k].get('price') or 0
     t = f"{k} · {'FREE' if not p else '$' + str(p)}"
@@ -92,7 +104,7 @@ for k, r, c, h, w in placed:  # 价签最后画，不会被别的物品盖住
 
 # 上下小字
 fc = F(FC, 22); fcb = F(FC, 26)
-d.multiline_text((60 * S, 48 * S), '毕业回国闲置\n宜家专场 · 9 件', font=fcb, fill=RED, spacing=6 * S)
+d.multiline_text((60 * S, 48 * S), '毕业回国闲置\n宜家专场 · ' + str(len(codes)) + ' 件', font=fcb, fill=RED, spacing=6 * S)
 d.multiline_text((420 * S, 48 * S), 'Move-out sale\nJersey City, NJ 07306', font=F(FS, 22), fill=RED, spacing=6 * S)
 d.multiline_text((1020 * S, 48 * S), '现在付定金预订\n1/20 起取货', font=fc, fill=RED, spacing=6 * S, align='right', anchor='ra')
 yb = Y0 + ROWS * (CS + GAP) + 10
