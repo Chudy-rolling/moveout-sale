@@ -120,7 +120,7 @@ for k, u, v, r in place:
     img.paste(im, (int(x - w / 2), int(y - h + 4 * S)), im); labels.append((k, x, y))
 for k, x, y in labels:
     p = items[k].get('price') or 0
-    d.text((x, y + 8 * S), f"{k} · {'FREE' if not p else '$' + str(p)}", font=lab, fill=RED, anchor='ma', stroke_width=4 * S, stroke_fill='white')
+    d.text((x, y + 8 * S), f"{k} · {'FREE' if not p else '$' + str(p)}", font=lab, fill=RED, anchor='ma')
 
 img.resize((1080, 1440), Image.LANCZOS).save(os.path.join(out, 'tray.png'))
 print('tray.png', codes)
