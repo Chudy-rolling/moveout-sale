@@ -36,10 +36,6 @@ h1,h2{font-family:"Noto Sans SC",system-ui,sans-serif;font-weight:700;line-heigh
 .chip{border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip.ikea{color:var(--terra);font-weight:700}.chip.ikea[aria-pressed=true]{background:var(--terra);color:#fff}
-.promo{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 4px;padding:14px 16px;border:0;border-radius:16px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.06);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.promo b{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--terra);letter-spacing:-.02em}
-.promo span{display:grid;gap:2px;font-size:14px}.promo small{color:var(--mute);font-size:13px}.promo i{margin-left:auto;font-style:normal;color:var(--terra);font-size:20px}
-.promo.on{outline:2px solid var(--terra)}
 button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .search{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:0;border-radius:999px;padding:11px 18px;min-height:46px;margin-bottom:12px}
 .search:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
@@ -98,7 +94,6 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div></header>
 <main class="band"><div class="wrap">
   <input class="search" id="q" type="search" placeholder="搜索：唱片机、植物、10刀以下、免费…" autocomplete="off" aria-label="搜索物品">
-  <div id="promo"></div>
   <div class="bar" id="cats"></div>
   <div class="grid" id="grid"><div class="empty">加载中…</div></div>
   <p class="note" id="foot"></p>
@@ -161,7 +156,6 @@ function render(){
   const po=shop.poster,pe=$("poster");
   if(po&&po.img&&/^img\/[\w.-]+$/.test(po.img)){pe.hidden=false;pe.dataset.c=po.cat||"全部";pe.href=po.cat==="IKEA"?"#ikea":"#";pe.innerHTML=`<img src="${esc(po.img)}" alt="${esc(po.alt||"")}">`;pe.parentNode.classList.add("hasPoster")}
   const ik=all.filter(i=>isIkea(i)&&i.status!=="已售出");
-  $("promo").innerHTML=ik.length?`<button class="promo${cat==="IKEA"?" on":""}" data-c="${cat==="IKEA"?"全部":"IKEA"}"><b>IKEA</b><span><strong>宜家专场 · ${ik.length} 件</strong><small>${ik.some(i=>i.status==="预告")?"部分可付定金预订，1/20 起取货 · ":""}JSQ 自提</small></span><i>${cat==="IKEA"?"×":"→"}</i></button>`:"";
   $("cats").innerHTML=[cats[0],...(ik.length?["IKEA"]:[]),...cats.slice(1)].map(c=>`<button class="chip${c==="IKEA"?" ikea":""}" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==="IKEA"?"IKEA 宜家专场":esc(c)}</button>`).join("")+
     `<button class="chip" id="onlyOn" aria-pressed="${onlyOn}">只看在售</button>`;
   const shown=search(all.filter(i=>(cat==="全部"||(cat==="IKEA"?isIkea(i):i.category===cat))&&(!onlyOn||i.status!=="已售出")),query);
@@ -197,7 +191,7 @@ function openView(code){
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-c],[data-code],#onlyOn");if(!t)return;
   if(t.id==="onlyOn"){onlyOn=!onlyOn;render()}
-  else if(t.dataset.c){e.preventDefault();const fromPoster=t.id==="poster";cat=t.dataset.c;history.replaceState(null,"",cat==="IKEA"?"#ikea":location.pathname+location.search);render();if(fromPoster)$("promo").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(t.dataset.c){e.preventDefault();const fromPoster=t.id==="poster";cat=t.dataset.c;history.replaceState(null,"",cat==="IKEA"?"#ikea":location.pathname+location.search);render();if(fromPoster)$("cats").scrollIntoView({behavior:"smooth",block:"start"})}
   else openView(t.dataset.code);
 });
 const desktop=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
