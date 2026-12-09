@@ -31,6 +31,11 @@ h1,h2{font-family:"Noto Sans SC",system-ui,sans-serif;font-weight:700;line-heigh
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.ikea{color:var(--terra);font-weight:700}.chip.ikea[aria-pressed=true]{background:var(--terra);color:#fff}
+.promo{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 4px;padding:14px 16px;border:0;border-radius:16px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.06);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.promo b{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--terra);letter-spacing:-.02em}
+.promo span{display:grid;gap:2px;font-size:14px}.promo small{color:var(--mute);font-size:13px}.promo i{margin-left:auto;font-style:normal;color:var(--terra);font-size:20px}
+.promo.on{outline:2px solid var(--terra)}
 button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .search{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:0;border-radius:999px;padding:11px 18px;min-height:46px;margin-bottom:12px}
 .search:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
@@ -88,6 +93,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div></header>
 <main class="band"><div class="wrap">
   <input class="search" id="q" type="search" placeholder="搜索：唱片机、植物、10刀以下、免费…" autocomplete="off" aria-label="搜索物品">
+  <div id="promo"></div>
   <div class="bar" id="cats"></div>
   <div class="grid" id="grid"><div class="empty">加载中…</div></div>
   <p class="note" id="foot"></p>
@@ -109,7 +115,8 @@ const money=n=>n==null?"":(+n===0?"免费":"$"+n);
 const CATS=["植物/园艺","家居装饰","家具","电器/数码","厨房","服饰鞋包","书/文具","其他"];
 const RANK={"在售":0,"已预订":1,"预告":2,"已售出":3};
 const PRE=()=>shop.previewNote||"预告 · 可付定金预订，1/20 后取货";
-let items=[],shop={},cat="全部",onlyOn=false,query="";
+let items=[],shop={},cat=location.hash==="#ikea"?"IKEA":"全部",onlyOn=false,query="";
+const isIkea=i=>/IKEA|宜家/i.test(i.name||"");
 const SYN={"花":"植物","绿植":"植物","盆栽":"植物","草":"植物","肥":"肥料 液体肥","肥料":"肥","化肥":"肥","营养土":"土","植料":"土","营养液":"液体肥","灯":"灯泡 led","补光":"生长灯","水壶":"浇水壶","浇花":"浇水壶","浇水":"浇水壶","喷壶":"浇水壶","架子":"架","花架":"植物架","黑胶":"唱片","音乐":"唱片 唱片机","音响":"唱片机","播放器":"唱片机","家电":"电器","花瓶":"花瓶 瓶","摆件":"家居装饰","装饰":"家居装饰","热水壶":"电热水壶","隔断":"隔断帘","帘子":"隔断帘","窗帘":"隔断帘","屏风":"隔断帘","挡帘":"隔断帘","烧水":"电热水壶","保温杯":"保温壶","毛球":"去毛球器","酒瓶":"空酒瓶","土":"土 植料 珍珠岩","工具":"园艺套装","宜家":"ikea","绿萝":"pothos","免费送":"免费"};
 const norm=s=>String(s??"").toLowerCase().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\s,，。、;；:：()（）\-_/·.]+/g,"");
 function hay(i){return norm([i.code,i.name,i.category,i.condition,i.note,i.status,+i.price===0?"免费":""].join(" "))}
@@ -146,9 +153,11 @@ function render(){
   $("sOn").textContent=all.filter(i=>i.status==="在售"||i.status==="已预订").length;
   $("sSold").textContent=all.filter(i=>i.status==="已售出").length;
   const cats=["全部",...CATS.filter(c=>all.some(i=>i.category===c))];
-  $("cats").innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")+
+  const ik=all.filter(i=>isIkea(i)&&i.status!=="已售出");
+  $("promo").innerHTML=ik.length?`<button class="promo${cat==="IKEA"?" on":""}" data-c="${cat==="IKEA"?"全部":"IKEA"}"><b>IKEA</b><span><strong>宜家专场 · ${ik.length} 件</strong><small>${ik.some(i=>i.status==="预告")?"部分可付定金预订，1/20 起取货 · ":""}JSQ 自提</small></span><i>${cat==="IKEA"?"×":"→"}</i></button>`:"";
+  $("cats").innerHTML=[cats[0],...(ik.length?["IKEA"]:[]),...cats.slice(1)].map(c=>`<button class="chip${c==="IKEA"?" ikea":""}" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==="IKEA"?"IKEA 宜家专场":esc(c)}</button>`).join("")+
     `<button class="chip" id="onlyOn" aria-pressed="${onlyOn}">只看在售</button>`;
-  const shown=search(all.filter(i=>(cat==="全部"||i.category===cat)&&(!onlyOn||i.status!=="已售出")),query);
+  const shown=search(all.filter(i=>(cat==="全部"||(cat==="IKEA"?isIkea(i):i.category===cat))&&(!onlyOn||i.status!=="已售出")),query);
   $("grid").innerHTML=shown.length?shown.map(i=>{const p=(i.photos||[])[0],sold=i.status==="已售出";
     return `<button class="item${sold?" sold":""}" data-code="${esc(i.code)}">
     <div class="ph">${p?`<img src="${esc(p)}" alt="${esc(i.name)}" loading="lazy">`:`<div class="none">照片稍后补上</div>`}
@@ -181,7 +190,7 @@ function openView(code){
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-c],[data-code],#onlyOn");if(!t)return;
   if(t.id==="onlyOn"){onlyOn=!onlyOn;render()}
-  else if(t.dataset.c){cat=t.dataset.c;render()}
+  else if(t.dataset.c){cat=t.dataset.c;history.replaceState(null,"",cat==="IKEA"?"#ikea":location.pathname+location.search);render()}
   else openView(t.dataset.code);
 });
 const desktop=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
