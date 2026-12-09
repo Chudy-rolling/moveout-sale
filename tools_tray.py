@@ -21,6 +21,7 @@ top = opt('--top', '毕业回国 · 闲置清仓|1月27日前全部出|Jersey Ci
 note = opt('--note', '')
 tl = opt('--tl', 'JSQ')
 big = set(opt('--big', '').split(','))
+qr = opt('--qr', '')  # 右上角换成二维码（发微信用），如 --qr https://chudy-rolling.github.io/moveout-sale/#ikea
 wide = '--wide' in args
 if wide: args.remove('--wide')  # 横版 1600×860，用于网站顶部海报入口  # 重点物品放大 1.35 倍，如 --big F02
 
@@ -81,7 +82,14 @@ y = 34  # 中上：前两行放大（毕业回国闲置、地点自提），后�
 for k, line in enumerate(top):
     lg = k < 2 and len(top) > 2
     d.text((MX * S, y * S), line, font=F(FC, 30 if lg else 22), fill=RED); y += 42 if lg else 32
-d.text((XR * S, 36 * S), '小红书 9491806204', font=fc, fill=RED, anchor='ra')
+if qr:
+    import qrcode
+    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=0); q.add_data(qr); q.make(fit=True)
+    qs = 150 * S; qi = q.make_image(fill_color=RED, back_color='white').convert('RGB').resize((qs, qs), Image.NEAREST)
+    img.paste(qi, (XR * S - qs, 34 * S))
+    d.text((XR * S, 34 * S + qs + 10 * S), '扫码看完整清单', font=fc, fill=RED, anchor='ra')
+else:
+    d.text((XR * S, 36 * S), '小红书 9491806204', font=fc, fill=RED, anchor='ra')
 if date: d.text((34 * S, 1072 * S), date, font=fc if any(ord(ch) > 127 for ch in date) else F(FS, 22), fill=RED)
 if wide:  # 横版：说明和大字都靠左，卡片在右边压住大字一角
     d.text((34 * S, 500 * S), note or f'{len(codes)} 件 · 更多见主页', font=F(FC, 26), fill=RED)
