@@ -1,6 +1,6 @@
 # 模版2「白卡陈列」：斜放的白色条纹卡片当底座，上面按网格摆闲置抠图，底部大字。
 # 用法：python3 tools_tray.py OUT_DIR [CODE1,CODE2,...] [--title "MOVE OUT|SALE|1/27"] [--date "12 / 2026"]
-#        [--top "第一行|第二行|第三行"]（中上小字） [--note "右下小字"]
+#        [--top "第一行|第二行|第三行"]（中上小字） [--note "右下小字"] [--tl "左上角"]
 # 预告版：--title "PRE-ORDER|NOW|1/20" --top "毕业回国 · 闲置预告|现在付定金预订|1/20 后 Jersey City 自提" --note "9 件 · 付定金预订"
 #   不给编号就用 items.json 的 shop.trayPicks，没有就取在售里有实拍图、价格最高的 9 件
 #   抠图缓存在 img/cut/CODE.png；没有缓存会用 rembg 现抠（需 pip install "rembg[cpu]"）
@@ -18,6 +18,7 @@ title = opt('--title', 'MOVE OUT|SALE|1/27').split('|')
 date = opt('--date', '12 / 2026')
 top = opt('--top', '毕业回国 · 闲置清仓|1月27日前全部出|Jersey City 自提').split('|')
 note = opt('--note', '')
+tl = opt('--tl', 'JSQ')
 
 data = json.load(open(os.path.join(repo, 'items.json')))
 items = {i['code']: i for i in data['items']}
@@ -65,7 +66,7 @@ def rrect(r=44 * S, n=10):
 
 # 文字层
 fc = F(FC, 22)
-d.text((34 * S, 36 * S), 'JSQ', font=F(FB, 30), fill=RED)
+d.text((34 * S, 36 * S), tl, font=F(FC, 30) if any(ord(ch) > 127 for ch in tl) else F(FB, 30), fill=RED)
 d.multiline_text((560 * S, 36 * S), '\n'.join(top), font=fc, fill=RED, spacing=6 * S)
 d.text((1046 * S, 36 * S), '小红书 9491806204', font=fc, fill=RED, anchor='ra')
 d.text((34 * S, 1072 * S), date, font=F(FS, 22), fill=RED)
