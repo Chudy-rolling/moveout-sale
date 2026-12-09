@@ -1,5 +1,5 @@
 # Generates Xiaohongshu cover + list images from items.json
-# usage: python3 tools_xhs.py OUTPUT_DIR   (writes cover.png / list.png)
+# 模版1「白底清单」 usage: python3 tools_xhs.py OUTPUT_DIR   (writes cover.png + list-1.png, list-2.png …)
 import json,sys,html,os,subprocess
 repo=os.path.dirname(os.path.abspath(__file__)); out=sys.argv[1]
 d=json.load(open(os.path.join(repo,'items.json'))); shop=d['shop']
@@ -23,29 +23,42 @@ for i in on:
     if c!='其他' and c not in cats: cats.append(c)
 tagline=' · '.join(SHORT.get(c,c) for c in cats[:3]) or '生活好物'
 lo=min([i['price'] for i in on if i['price']] or [0])
-cover=f"""<html><head><meta charset=utf-8>{base}</head><body style="height:1440px;background:#1d4a33;color:#f1f7f2;padding:70px 60px">
-<div style="font-size:34px;opacity:.85;letter-spacing:2px">Jersey City · Journal Square 自提</div>
-<div style="font-family:{SERIF};font-weight:700;font-size:112px;line-height:1.08;margin-top:22px">毕业回国<br>JSQ 出闲置二手</div>
-<div style="display:flex;gap:16px;margin-top:30px;align-items:center"><span style="background:#d85f35;color:#fff;font-size:44px;font-weight:700;padding:8px 26px;border-radius:999px">${lo} 起</span><span style="font-size:40px">{tagline}</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:400px 400px;gap:20px;margin-top:48px">{cells}</div>
+RED='#ff2442'; LAT="'Inter Display','Inter',sans-serif"
+sold_n=len(items)-len(on)
+def price(i): return '免费' if not i['price'] else '$'+str(i['price'])
+corner=f"""<div style="position:absolute;top:34px;left:34px;color:{RED}"><div style="font-family:{LAT};font-weight:700;font-size:64px;line-height:1;letter-spacing:-1px">NJ 07306</div><div style="font-size:30px;font-weight:700;margin-top:12px">JSQ 自提</div></div>
+<div style="position:absolute;top:34px;left:560px;color:{RED};font-weight:700"><div style="font-size:30px;line-height:42px">毕业回国闲置</div><div style="font-size:30px;line-height:42px">完整清单见网站</div><div style="font-size:22px;line-height:32px">主页简介 / 评论区有链接</div></div>
+<div style="position:absolute;top:34px;right:34px;color:{RED};font-size:22px;font-weight:700">小红书 9491806204</div>"""
+cells=''.join(f'<div style="position:relative;border-radius:10px;overflow:hidden;background:#f1f1f3"><img src="{src(it["photos"][0])}" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:14px;bottom:14px;background:#fff;color:{RED};font-family:{LAT};font-weight:700;font-size:30px;padding:4px 14px;border-radius:8px">{e(it["code"])} · {price(it)}</span></div>' for c in picks for it in [next(i for i in items if i['code']==c)])
+cover=f"""<html><head><meta charset=utf-8>{base}</head><body style="height:1440px;background:#fff;position:relative;overflow:hidden">{corner}
+<div style="position:absolute;top:232px;left:34px;right:34px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:380px 380px;gap:14px">{cells}</div>
+<div style="position:absolute;top:1040px;left:34px;color:{RED};font-size:26px;font-weight:700">{e(tagline)}</div>
+<div style="position:absolute;top:1040px;right:34px;color:{RED};font-size:26px;font-weight:700">${lo} 起 · 在售 {len(on)} 件</div>
+<div style="position:absolute;top:1078px;left:28px;right:30px;color:{RED};font-family:{LAT};font-weight:700;font-size:170px;line-height:142px;letter-spacing:-6px">MOVE OUT<div style="display:flex;justify-content:space-between"><span>SALE</span><span>1/27</span></div></div>
 </body></html>"""
-# list
-rows=''
-for i in items:
-    sold=i['status']=='已售出'
-    ph=(f'<div style="position:relative;line-height:0"><img src="{src(i["photos"][0])}" style="width:220px;height:220px;object-fit:cover;border-radius:18px;display:block;{"filter:grayscale(1);opacity:.5" if sold else ""}">'+(f'<span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:1.3;padding:3px 10px;border-radius:999px">{e(i["photoLabel"])}</span>' if i.get('photoLabel') else '')+'</div>') if i['photos'] else '<div style="width:220px;height:220px;border-radius:18px;background:#eef4ee"></div>'
-    badge='<span style="background:#d9ead9;color:#1f5130;font-size:28px;padding:4px 16px;border-radius:999px">已售出</span>' if sold else ('<span style="background:#fbe3c8;color:#7a3e05;font-size:28px;padding:4px 16px;border-radius:999px">已预订</span>' if i['status']=='已预订' else '')
-    rows+=f"""<div style="display:flex;gap:34px;align-items:center;padding:28px 0;border-bottom:2px solid #e3ebe4;{"opacity:.6" if sold else ""}">{ph}
-<div style="flex:1;display:grid;gap:10px"><div style="display:flex;gap:14px;align-items:center"><span style="background:#1d4a33;color:#fff;font-size:28px;padding:2px 14px;border-radius:8px">{e(i['code'])}</span>{badge}</div>
-<div style="font-size:42px;font-weight:700;line-height:1.25;{"text-decoration:line-through" if sold else ""}">{e(i['name'])}</div>
-<div style="font-size:30px;color:#5d6b62;line-height:1.4">{e(i['condition'] or '')}{' · ' if i['condition'] and i['note'] else ''}{e(i['note'][:34]+('…' if len(i['note'])>34 else ''))}</div></div>
-<div style="font-size:60px;font-weight:700;color:#d85f35;white-space:nowrap;{"text-decoration:line-through" if sold else ""}">{'免费' if i['price']==0 else '$'+str(i['price'])}</div></div>"""
-lst=f"""<html><head><meta charset=utf-8>{base}</head><body>
-<div style="background:#1d4a33;color:#f1f7f2;padding:60px 60px 50px"><div style="font-family:{SERIF};font-weight:700;font-size:80px">闲置清单</div>
-<div style="font-size:34px;margin-top:14px;opacity:.9">在售 {len(on)} 件 · 已出 {len(items)-len(on)} 件 · Journal Square PATH 附近自提</div></div>
-<div style="padding:10px 60px 30px">{rows}</div>
-<div style="padding:34px 60px 60px;font-size:32px;color:#5d6b62;line-height:1.6">想要哪件，私信报编号就好{('（'+e(shop['contact'])+'）') if shop.get('contact') else ''}<br>{e(shop['pickup'])}</div></body></html>"""
-for name,h in [('cover',cover),('list',lst)]:
+# list：拆成 3:4 分页，每页 2×3；只放在售 / 已预订 / 预告，按品类排
+CAT_ORDER=["植物/园艺","家居装饰","家具","电器/数码","厨房","服饰鞋包","书/文具","其他"]
+show=[i for i in d['items'] if i['status'] in ('在售','已预订','预告') and i.get('channel')!='Vinted' and i.get('photos')]
+show.sort(key=lambda i:(CAT_ORDER.index(i['category']) if i['category'] in CAT_ORDER else 99,{'在售':0,'已预订':1,'预告':2}[i['status']],i['code']))
+pages=[show[k:k+6] for k in range(0,len(show),6)]
+def cell(i):
+    st={'已预订':('已预订','#fff3df','#a0600a'),'预告':('预告 · 1/20 取货','#e8f0ff','#2450b8')}.get(i['status'])
+    badge=f'<span style="background:{st[1]};color:{st[2]};font-size:22px;padding:2px 12px;border-radius:999px;margin-left:8px;vertical-align:4px">{st[0]}</span>' if st else ''
+    return f"""<div><div style="position:relative;height:272px;border-radius:10px;overflow:hidden;background:#f1f1f3"><img src="{src(i['photos'][0])}" style="width:100%;height:100%;object-fit:{'contain;padding:14px;background:#fff' if '-ref' in i['photos'][0] else 'cover'};display:block"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px"><span style="font-family:{LAT};font-weight:700;font-size:26px;color:#8a8a90">{e(i['code'])}{badge}</span><span style="font-family:{LAT};font-weight:700;font-size:40px;color:{RED}">{price(i)}</span></div>
+<div style="font-size:30px;font-weight:700;color:#222226;line-height:1.3;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{e(i.get('short') or i['name'])}</div></div>"""
+lsts=[]
+for n,pg in enumerate(pages):
+    cats_here=[]
+    for i in pg:
+        if i['category'] not in cats_here: cats_here.append(i['category'])
+    lsts.append(f"""<html><head><meta charset=utf-8>{base}</head><body style="height:1440px;background:#fff;position:relative;overflow:hidden">
+<div style="position:absolute;top:34px;left:34px;color:{RED};font-size:44px;font-weight:700">{e(' · '.join(cats_here))}</div>
+<div style="position:absolute;top:44px;right:34px;color:{RED};font-family:{LAT};font-weight:700;font-size:30px">{n+1} / {len(pages)}</div>
+<div style="position:absolute;top:124px;left:34px;right:34px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,384px);gap:20px 20px">{''.join(cell(i) for i in pg)}</div>
+<div style="position:absolute;bottom:34px;left:34px;right:34px;display:flex;justify-content:space-between;color:{RED};font-size:24px;font-weight:700"><span>已出 {sold_n} 件 · 完整清单见网站</span><span>NJ 07306 · JSQ 自提</span></div>
+</body></html>""")
+for name,h in [('cover',cover)]+[(f'list-{n+1}',h) for n,h in enumerate(lsts)]:
     open(os.path.join(out,name+'.html'),'w').write(h)
 # render PNGs
 import asyncio
@@ -55,12 +68,12 @@ async def render():
         exe='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
         b=await p.chromium.launch(executable_path=exe) if exe else await p.chromium.launch()
         pg=await b.new_page(viewport={'width':1080,'height':1440})
-        for name,full in [('cover',False),('list',True)]:
+        for name in ['cover']+[f'list-{n+1}' for n in range(len(lsts))]:
             await pg.goto('file://'+os.path.join(os.path.abspath(out),name+'.html')); await pg.wait_for_timeout(800)
-            await pg.screenshot(path=os.path.join(out,name+'.png'),full_page=full)
+            await pg.screenshot(path=os.path.join(out,name+'.png'))
         await b.close()
 asyncio.run(render())
-print('ok',picks,len(items),os.path.join(out,'cover.png'),os.path.join(out,'list.png'))
+print('ok',picks,len(show),'cover.png + '+', '.join(f'list-{n+1}.png' for n in range(len(lsts))))
 
 # ---- themed set card: python3 tools_xhs.py OUT --set 标题 CODE1,CODE2,... ----
 if '--set' in sys.argv:
