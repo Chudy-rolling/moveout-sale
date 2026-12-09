@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-09",
+  "updated": "2026-12-09T16:39:38-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -1533,6 +1533,24 @@
    "vintedId": "11146343614",
    "vintedUrl": "https://www.vinted.com/items/11146343614",
    "listedAt": "2026-12-09"
+  },
+  {
+   "code": "K16",
+   "name": "NARITA 火锅烤肉多功能料理锅 4L（NEC-402W）",
+   "status": "在售",
+   "price": 20,
+   "category": "厨房",
+   "condition": "有使用痕迹",
+   "note": "美国 NARITA 电火锅，火锅 + 不粘烤盘两用，可调温，3–4 人刚好",
+   "listedAt": "2026-12-09",
+   "soldAt": null,
+   "photos": [
+    "img/K16-ref.jpg"
+   ],
+   "soldPrice": null,
+   "listedTs": "2026-12-09T16:39:38-05:00",
+   "fbTitle": null,
+   "fbPrice": null
   }
  ]
 }

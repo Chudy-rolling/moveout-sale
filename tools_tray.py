@@ -60,6 +60,13 @@ FC = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 F = lambda f, sz: ImageFont.truetype(f, sz * S, index=2 if f == FC else 0)
 
 img = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(img)
+LAY = []  # 同步记录元素位置（输出尺寸坐标），用来在 Canva 里重搭
+_text = d.text
+def _rec_text(xy, text, font=None, anchor=None, **kw):
+    bb = d.textbbox(xy, text, font=font, anchor=anchor)
+    LAY.append({'t': 'text', 'text': text, 'x': round(bb[0] / S, 1), 'y': round(bb[1] / S, 1), 'w': round((bb[2] - bb[0]) / S, 1), 'h': round((bb[3] - bb[1]) / S, 1), 'size': round(font.size / S), 'align': 'end' if anchor and anchor[0] == 'r' else 'center' if anchor and anchor[0] == 'm' else 'start'})
+    return _text(xy, text, font=font, anchor=anchor, **kw)
+d.text = _rec_text
 c, s = math.cos(math.radians(30)), math.sin(math.radians(30))
 L, Wd = 1000 * S * Z, 560 * S * Z; ox, oy = ((690, 530) if wide else (-50, 790)); ox, oy = ox * S, oy * S
 def P(u, v, z=0): return (ox + (u + v) * c, oy + (-u + v) * s - z)
@@ -107,6 +114,13 @@ else:
 face = [P(u, v) for u, v in rrect()]
 d.polygon([P(u, v, -10 * S) for u, v in rrect()], fill=(222, 222, 226))
 d.polygon(face, fill=(250, 250, 251), outline=(214, 214, 218), width=2 * S)
+LAY.append({'t': 'poly', 'name': 'edge', 'pts': [(round(x / S, 1), round(y / S, 1)) for x, y in [P(u, v, -10 * S) for u, v in rrect()]], 'color': '#dedee2'})
+LAY.append({'t': 'poly', 'name': 'face', 'pts': [(round(x / S, 1), round(y / S, 1)) for x, y in face], 'color': '#fafafb'})
+_v = 14 * S; _r = 44 * S * Z
+while _v < Wd:  # 条纹：每条做成细长四边形，只取卡片内部的一段
+    _u0 = _r if (_v < _r or _v > Wd - _r) else 0; _u0 = max(_u0, 6 * S); _u1 = L - _u0
+    q = [P(_u0, _v - S), P(_u1, _v - S), P(_u1, _v + S), P(_u0, _v + S)]
+    LAY.append({'t': 'stripe', 'pts': [(round(x / S, 1), round(y / S, 1)) for x, y in q]}); _v += 14 * S
 fm = Image.new('L', (W, H), 0); ImageDraw.Draw(fm).polygon(face, fill=255)
 ln = Image.new('L', (W, H), 0); ld = ImageDraw.Draw(ln); v = 14 * S
 while v < Wd: ld.line([P(-50 * S, v), P(L + 50 * S, v)], fill=255, width=2 * S); v += 14 * S
@@ -137,10 +151,12 @@ for k, u, v, r in place:
     sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).ellipse([x - w * .5, y - w * .13, x + w * .5, y + w * .13], fill=70)
     img.paste((120, 120, 128), (0, 0), sh.filter(ImageFilter.GaussianBlur(8 * S)))
     img.paste(im, (int(x - w / 2), int(y - h + 4 * S)), im); labels.append((k, x, y))
+    LAY.append({'t': 'img', 'code': k, 'x': round((x - w / 2) / S, 1), 'y': round((y - h + 4 * S) / S, 1), 'w': round(w / S, 1), 'h': round(h / S, 1)})
 for k, x, y in labels:
     p = items[k].get('price') or 0
     d.text((x, y + 8 * S), f"{k} · {'FREE' if not p else '$' + str(p)}", font=lab, fill=RED, anchor='ma')
 
 fn = 'tray-wide.png' if wide else 'tray.png'
+json.dump({'W': W0, 'H': H0, 'layout': LAY}, open(os.path.join(out, fn.replace('.png', '-layout.json')), 'w'), ensure_ascii=False, indent=1)
 img.resize((W0, H0), Image.LANCZOS).save(os.path.join(out, fn))
 print(fn, codes)

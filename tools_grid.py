@@ -26,6 +26,8 @@ FB = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 FS = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 F = lambda f, sz: ImageFont.truetype(f, int(sz * S), index=2 if f == FC else 0)
 img = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(img)
+LAY = []  # 同步记录每个元素的位置（1080×1440 坐标），用来在 Canva 里重搭
+u = lambda v: round(v / S, 1)
 
 COLS, ROWS = 4, 5
 GAP = 6; Y0 = 196; CS = (1104 - GAP * (ROWS - 1)) / ROWS   # 格子边长按高度算
@@ -75,10 +77,12 @@ for k, r, c, h, w in rng.sample(cand, min(nred, len(cand))):
 # 画格子
 for r in range(ROWS):
     for c in range(COLS):
-        d.rectangle(box(r, c), fill=RED if (r, c) in reds else CELL)
+        d.rectangle(box(r, c), fill=RED if (r, c) in reds else CELL); b_ = box(r, c)
+        LAY.append({'t': 'rect', 'x': u(b_[0]), 'y': u(b_[1]), 'w': u(b_[2] - b_[0]), 'h': u(b_[3] - b_[1]), 'color': '#ff2442' if (r, c) in reds else '#d6e4f5'})
 fz = F(FC, CS * 0.6)
 for (r, c), ch in chars.items():
     x0, y0, x1, y1 = box(r, c); d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 4 * S), ch, font=fz, fill=RED, anchor='mm')
+    LAY.append({'t': 'char', 'text': ch, 'x': u(x0), 'y': u(y0), 'w': u(x1 - x0), 'h': u(y1 - y0), 'size': round(CS * 0.6)})
 x0, y0, _, _ = box(*min(text_cells))
 d.multiline_text((x0 + 14 * S, y0 + 20 * S), 'IKEA pieces from a\ngraduate moving home.\nPre-order now,\npick up from 1/20.', font=F(FB, 32), fill=RED, spacing=6 * S)
 
@@ -91,7 +95,7 @@ for k, r, c, h, w in sorted(placed, key=lambda t: t[1]):
     px = int((x0 + x1) / 2 - im.width / 2); py = int((y0 + y1) / 2 - im.height / 2 + bh * 0.03)
     sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).ellipse([px + im.width * .15, py + im.height - 10 * S, px + im.width * .85, py + im.height + 8 * S], fill=60)
     img.paste((90, 100, 120), (0, 0), sh.filter(ImageFilter.GaussianBlur(6 * S)))
-    img.paste(im, (px, py), im)
+    img.paste(im, (px, py), im); LAY.append({'t': 'img', 'code': k, 'x': u(px), 'y': u(py), 'w': u(im.width), 'h': u(im.height)})
 for k, r, c, h, w in ([] if noprice else placed):  # 价签最后画，不会被别的物品盖住
     x0, y0, x1, y1 = box(r, c, h, w)
     p = items[k].get('price') or 0
@@ -115,4 +119,5 @@ for n, (a, b) in enumerate(cols):
     d.text((x * S, (yb + 40) * S), b, font=F(FC, 26), fill=RED)
 
 img.resize((1080, 1440), Image.LANCZOS).save(os.path.join(out, 'grid.png'))
+json.dump({'layout': LAY, 'X0': X0, 'Y0': Y0, 'CS': CS, 'yb': Y0 + ROWS * (CS + GAP) + 10, 'text_cell': [u(v) for v in box(*min(text_cells))]}, open(os.path.join(out, 'grid-layout.json'), 'w'), ensure_ascii=False, indent=1)
 print('grid.png', [p[0] for p in placed], 'seed', seed)
