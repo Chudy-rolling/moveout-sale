@@ -50,7 +50,7 @@ F = lambda f, sz: ImageFont.truetype(f, sz * S, index=2 if f == FC else 0)
 
 img = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(img)
 c, s = math.cos(math.radians(30)), math.sin(math.radians(30))
-L, Wd = 1000 * S, 560 * S; ox, oy = -20 * S, 790 * S
+L, Wd = 1000 * S, 560 * S; ox, oy = -50 * S, 790 * S
 def P(u, v, z=0): return (ox + (u + v) * c, oy + (-u + v) * s - z)
 def rrect(r=44 * S, n=10):
     pts = []
@@ -80,11 +80,11 @@ ln = Image.new('L', (W, H), 0); ld = ImageDraw.Draw(ln); v = 14 * S
 while v < Wd: ld.line([P(-50 * S, v), P(L + 50 * S, v)], fill=255, width=2 * S); v += 14 * S
 img.paste((228, 228, 232), (0, 0), ImageChops.multiply(ln, fm))
 
-# 摆放规则：3 列，越高越瘦的放越后排；后排 250px，其余 212px（保证前排不挡后排的价签）
+# 摆放规则：3 列，越高越瘦的放越后排；按面积统一大小，高度上限后排 250px、其余 212px，宽度上限 250px
 cuts = {k: cutout(k) for k in codes}
 order = sorted(codes, key=lambda k: -cuts[k].height / cuts[k].width)
 cols = 3; rows = math.ceil(len(order) / cols)
-us = [0.16, 0.44, 0.72]; vs = [0.2 + 0.64 * r / max(rows - 1, 1) for r in range(rows)]
+us = [0.14, 0.40, 0.66]; vs = [0.2 + 0.64 * r / max(rows - 1, 1) for r in range(rows)]
 place = []
 for n, k in enumerate(order):
     r, col = divmod(n, cols); place.append((k, us[col] * L, vs[r] * Wd, r))
@@ -92,15 +92,18 @@ place.sort(key=lambda t: P(t[1], t[2])[1])
 lab = F(FS, 19); labels = []
 for k, u, v, r in place:
     x, y = P(u, v); im = cuts[k]
-    h = (250 if r == 0 else 212) * S; w = im.width * h / im.height
-    if w > 190 * S: w = 190 * S; h = im.height * w / im.width
+    t = (225 if r == 0 else 200) * S  # 按面积统一大小：宽的物品（椅子、盘子）不会被缩得很小
+    sc = t / math.sqrt(im.width * im.height); w, h = im.width * sc, im.height * sc
+    hmax = (250 if r == 0 else 212) * S
+    if h > hmax: w, h = w * hmax / h, hmax
+    if w > 250 * S: w, h = 250 * S, h * 250 * S / w
     im = im.resize((int(w), int(h)), Image.LANCZOS)
     sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).ellipse([x - w * .5, y - w * .13, x + w * .5, y + w * .13], fill=70)
     img.paste((120, 120, 128), (0, 0), sh.filter(ImageFilter.GaussianBlur(8 * S)))
     img.paste(im, (int(x - w / 2), int(y - h + 4 * S)), im); labels.append((k, x, y))
 for k, x, y in labels:
     p = items[k].get('price') or 0
-    d.text((x, y + 8 * S), f"{k} · {'FREE' if not p else '$' + str(p)}", font=lab, fill=RED, anchor='ma')
+    d.text((x, y + 8 * S), f"{k} · {'FREE' if not p else '$' + str(p)}", font=lab, fill=RED, anchor='ma', stroke_width=4 * S, stroke_fill='white')
 
 img.resize((1080, 1440), Image.LANCZOS).save(os.path.join(out, 'tray.png'))
 print('tray.png', codes)

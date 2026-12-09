@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-08T13:25:00-05:00",
+  "updated": "2026-12-08T19:42:55-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -1231,8 +1231,11 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $5.38"
+   "photos": [
+    "img/K10-ref.jpg"
+   ],
+   "privateNote": "IKEA 原价 $5.38",
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K11",
@@ -1366,8 +1369,11 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $10.77"
+   "photos": [
+    "img/H09-ref.jpg"
+   ],
+   "privateNote": "IKEA 原价 $10.77",
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "H10",
@@ -1380,8 +1386,11 @@
    "note": "彩色编织",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $10.77"
+   "photos": [
+    "img/H10-ref.jpg"
+   ],
+   "privateNote": "IKEA 原价 $10.77",
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "H11",
