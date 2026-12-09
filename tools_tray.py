@@ -71,9 +71,12 @@ if len(tls) > 1 and all(ord(ch) < 128 for ch in tls[0]):  # 第一行英文就�
     d.text((30 * S, 24 * S), tls[0], font=F(FB, 76), fill=RED); y = 112; tls = tls[1:]
 for k, line in enumerate(tls):
     d.text((34 * S, y * S), line, font=F(FC, 26 if k == 0 else 22) if any(ord(ch) > 127 for ch in line) else F(FB, 30), fill=RED); y += 36 if k == 0 else 32
-d.multiline_text((560 * S, 36 * S), '\n'.join(top), font=fc, fill=RED, spacing=6 * S)
+y = 34  # 中上：前两行放大（毕业回国闲置、地点自提），后面小字
+for k, line in enumerate(top):
+    big = k < 2 and len(top) > 2
+    d.text((560 * S, y * S), line, font=F(FC, 30 if big else 22), fill=RED); y += 42 if big else 32
 d.text((1046 * S, 36 * S), '小红书 9491806204', font=fc, fill=RED, anchor='ra')
-d.text((34 * S, 1072 * S), date, font=F(FS, 22), fill=RED)
+d.text((34 * S, 1072 * S), date, font=fc if any(ord(ch) > 127 for ch in date) else F(FS, 22), fill=RED)
 d.text((1046 * S, 1072 * S), note or f'{len(codes)} 件 · 更多见主页', font=fc, fill=RED, anchor='ra')
 fb = F(FB, 170)
 d.text((30 * S, 1100 * S), title[0], font=fb, fill=RED)
