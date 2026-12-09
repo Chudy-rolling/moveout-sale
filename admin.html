@@ -153,7 +153,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <script>
 {
 const OWNER="Chudy-rolling",REPO="moveout-sale",API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
-const STATUSES=["待上架","在售","已预订","已售出","送人/自留"];
+const STATUSES=["待上架","预告","在售","已预订","已售出","送人/自留"];
 const CATS=["植物/园艺","家居装饰","家具","电器/数码","厨房","服饰鞋包","书/文具","其他"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -261,8 +261,8 @@ function render(){
   </div>
   <details class="dcard"><summary style="cursor:pointer;font-weight:500">售出清单（${sold.length}）</summary><div style="margin-top:10px;display:grid;gap:4px">${[...sold].sort((a,b)=>String(b.soldAt).localeCompare(String(a.soldAt))||a.code.localeCompare(b.code)).map(i=>`<div class="row hint" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(md(i.soldAt))} ${esc(i.code)} ${esc(i.name)} · ${esc(soldCh(i))}</span><span style="white-space:nowrap">${$m(got(i))}</span></div>`).join("")}</div></details>`
     :`<p class="hint" style="margin-top:16px">还没有卖出的东西。</p>`;
-  const groups=[["已预订"],["在售"],["待上架"],["已售出","送人/自留"]];
-  const names=["已预订","在售","待上架","已售出 / 送人"];
+  const groups=[["已预订"],["在售"],["预告"],["待上架"],["已售出","送人/自留"]];
+  const names=["已预订","在售","预告（可付定金预订）","待上架","已售出 / 送人"];
   $("list").innerHTML=groups.map((g,k)=>{const rows=search(it.filter(i=>g.includes(i.status)),query).sort((a,b)=>a.code.localeCompare(b.code));
     if(!rows.length)return"";
     return `<div class="grp">${names[k]}（${rows.length}）</div>`+rows.map(i=>{const p=imgSrc((i.photos||[])[0]||"");
