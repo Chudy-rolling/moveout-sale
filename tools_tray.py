@@ -1,7 +1,7 @@
 # 模版2「白卡陈列」：斜放的白色条纹卡片当底座，上面按网格摆闲置抠图，底部大字。
 # 用法：python3 tools_tray.py OUT_DIR [CODE1,CODE2,...] [--title "MOVE OUT|SALE|1/27"] [--date "12 / 2026"]
 #        [--top "第一行|第二行|第三行"]（中上小字） [--note "右下小字"] [--tl "IKEA|宜家专场|完整清单见网站"]（左上角，第一行英文会放大）
-# 预告版：--title "PRE-ORDER|NOW|1/20" --top "毕业回国 · 闲置预告|现在付定金预订|1/20 后 Jersey City 自提" --note "9 件 · 付定金预订"
+# 预告版：--title "PRE-ORDER|NOW|1/20" --tl "IKEA|宜家专场|完整清单见网站" --top "毕业回国闲置|JSQ 自提|Jersey City, NJ 07306" --date "" --note "现在付定金预订 · 1/20 起取货" --big F02
 #   不给编号就用 items.json 的 shop.trayPicks，没有就取在售里有实拍图、价格最高的 9 件
 #   抠图缓存在 img/cut/CODE.png；没有缓存会用 rembg 现抠（需 pip install "rembg[cpu]"）
 import sys, os, json, math
@@ -15,10 +15,11 @@ def opt(name, default):
         k = args.index(name); v = args[k + 1]; del args[k:k + 2]; return v
     return default
 title = opt('--title', 'MOVE OUT|SALE|1/27').split('|')
-date = opt('--date', '12 / 2026')
+date = opt('--date', '12 / 2026')  # 左下小字，给空字符串就不显示
 top = opt('--top', '毕业回国 · 闲置清仓|1月27日前全部出|Jersey City 自提').split('|')
 note = opt('--note', '')
 tl = opt('--tl', 'JSQ')
+big = set(opt('--big', '').split(','))  # 重点物品放大 1.35 倍，如 --big F02
 
 data = json.load(open(os.path.join(repo, 'items.json')))
 items = {i['code']: i for i in data['items']}
@@ -73,11 +74,11 @@ for k, line in enumerate(tls):
     d.text((34 * S, y * S), line, font=F(FC, 26 if k == 0 else 22) if any(ord(ch) > 127 for ch in line) else F(FB, 30), fill=RED); y += 36 if k == 0 else 32
 y = 34  # 中上：前两行放大（毕业回国闲置、地点自提），后面小字
 for k, line in enumerate(top):
-    big = k < 2 and len(top) > 2
-    d.text((560 * S, y * S), line, font=F(FC, 30 if big else 22), fill=RED); y += 42 if big else 32
+    lg = k < 2 and len(top) > 2
+    d.text((560 * S, y * S), line, font=F(FC, 30 if lg else 22), fill=RED); y += 42 if lg else 32
 d.text((1046 * S, 36 * S), '小红书 9491806204', font=fc, fill=RED, anchor='ra')
-d.text((34 * S, 1072 * S), date, font=fc if any(ord(ch) > 127 for ch in date) else F(FS, 22), fill=RED)
-d.text((1046 * S, 1072 * S), note or f'{len(codes)} 件 · 更多见主页', font=fc, fill=RED, anchor='ra')
+if date: d.text((34 * S, 1072 * S), date, font=fc if any(ord(ch) > 127 for ch in date) else F(FS, 22), fill=RED)
+d.text((1046 * S, 1072 * S), note or f'{len(codes)} 件 · 更多见主页', font=F(FC, 26), fill=RED, anchor='ra')
 fb = F(FB, 170)
 d.text((30 * S, 1100 * S), title[0], font=fb, fill=RED)
 d.text((30 * S, 1242 * S), title[1], font=fb, fill=RED)
@@ -99,7 +100,10 @@ cols = 3; rows = math.ceil(len(order) / cols)
 us = [0.14, 0.40, 0.66]; vs = [0.2 + 0.64 * r / max(rows - 1, 1) for r in range(rows)]
 place = []
 for n, k in enumerate(order):
-    r, col = divmod(n, cols); place.append((k, us[col] * L, vs[r] * Wd, r))
+    r, col = divmod(n, cols)
+    v = min(vs[r] + 0.1, 0.94) if k in big else vs[r]  # 放大的物品往卡片前沿挪，少挡后排
+    u = max(us[col] - 0.08, 0.06) if k in big else us[col]
+    place.append((k, u * L, v * Wd, r))
 place.sort(key=lambda t: P(t[1], t[2])[1])
 lab = F(FS, 19); labels = []
 for k, u, v, r in place:
@@ -109,6 +113,7 @@ for k, u, v, r in place:
     hmax = (250 if r == 0 else 212) * S
     if h > hmax: w, h = w * hmax / h, hmax
     if w > 250 * S: w, h = 250 * S, h * 250 * S / w
+    if k in big: w, h = w * 1.35, h * 1.35
     im = im.resize((int(w), int(h)), Image.LANCZOS)
     sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).ellipse([x - w * .5, y - w * .13, x + w * .5, y + w * .13], fill=70)
     img.paste((120, 120, 128), (0, 0), sh.filter(ImageFilter.GaussianBlur(8 * S)))
