@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-08T20:09:24-05:00",
+  "updated": "2026-12-09",
   "coverPicks": [
    "A10",
    "A02",
@@ -12,7 +12,7 @@
    "A08"
   ],
   "xhsUrl": "https://www.xiaohongshu.com/user/profile/6020e97f0000000001003dd5",
-  "lastSync": "2026-12-08T11:55:00-05:00",
+  "lastSync": "2026-12-09T15:40:00-05:00",
   "previewNote": "预告 · 可付定金预订，1/20 后取货",
   "poster": {
    "img": "img/poster-ikea-wide.jpg",
@@ -551,7 +551,7 @@
    "code": "V01",
    "name": "H&M Denim short skirt with straps",
    "status": "在售",
-   "price": 4,
+   "price": 3,
    "category": "服饰鞋包",
    "condition": "很好",
    "note": "品牌 H&M · 尺码 XS / US 2",
@@ -566,7 +566,7 @@
   {
    "code": "V02",
    "name": "Cute glasses clip necklace",
-   "status": "在售",
+   "status": "已售出",
    "price": 2,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -576,8 +576,12 @@
    "vintedUrl": "https://www.vinted.com/items/11089808191",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-09",
+   "soldPrice": 1.6,
+   "shipStatus": "待寄出",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a2477f-9152-761b-825e-2bea70677bb0",
+   "shipRemindedAt": "2026-12-09",
+   "soldChannel": "Vinted"
   },
   {
    "code": "V03",
@@ -809,7 +813,7 @@
   {
    "code": "V17",
    "name": "Two pairs of calf socks",
-   "status": "在售",
+   "status": "已售出",
    "price": 3,
    "category": "服饰鞋包",
    "condition": "全新带吊牌",
@@ -819,8 +823,12 @@
    "vintedUrl": "https://www.vinted.com/items/11088666395",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-09",
+   "soldPrice": 3.0,
+   "shipStatus": "待寄出",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a25978-1538-787c-87a2-3ac135c5d03a",
+   "shipRemindedAt": "2026-12-09",
+   "soldChannel": "Vinted"
   },
   {
    "code": "V18",
@@ -969,7 +977,7 @@
    "listedAt": null,
    "soldAt": "2026-12-06",
    "soldPrice": 8,
-   "shipStatus": "已寄出",
+   "shipStatus": "已完成",
    "vintedChatUrl": "https://www.vinted.com/inbox/01a2489b-8064-7160-9eb1-298eaf2e13cb"
   },
   {
@@ -1059,7 +1067,7 @@
    "listedAt": null,
    "soldAt": "2026-12-06",
    "soldPrice": 5.5,
-   "shipStatus": "已寄出",
+   "shipStatus": "已完成",
    "vintedChatUrl": "https://www.vinted.com/inbox/01a24447-4856-70e6-a292-55acde868fed"
   },
   {
@@ -1497,6 +1505,34 @@
    "listedAt": null,
    "soldAt": null,
    "photos": []
+  },
+  {
+   "code": "V35",
+   "name": "4 cute necklaces",
+   "category": "服饰鞋包",
+   "price": 6,
+   "status": "在售",
+   "condition": "很好",
+   "note": "",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11146378942",
+   "vintedUrl": "https://www.vinted.com/items/11146378942",
+   "listedAt": "2026-12-09"
+  },
+  {
+   "code": "V36",
+   "name": "2 pair of ear clips",
+   "category": "服饰鞋包",
+   "price": 6,
+   "status": "在售",
+   "condition": "全新无吊牌",
+   "note": "",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11146343614",
+   "vintedUrl": "https://www.vinted.com/items/11146343614",
+   "listedAt": "2026-12-09"
   }
  ]
 }
