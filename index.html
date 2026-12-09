@@ -117,6 +117,7 @@ const RANK={"在售":0,"已预订":1,"预告":2,"已售出":3};
 const PRE=()=>shop.previewNote||"预告 · 可付定金预订，1/20 后取货";
 let items=[],shop={},cat=location.hash==="#ikea"?"IKEA":"全部",onlyOn=false,query="";
 const isIkea=i=>/IKEA|宜家/i.test(i.name||"");
+if(location.hash==="#ikea")setTimeout(()=>track("宜家专场-链接直达","从 #ikea 链接或二维码进入"),1500);
 const SYN={"花":"植物","绿植":"植物","盆栽":"植物","草":"植物","肥":"肥料 液体肥","肥料":"肥","化肥":"肥","营养土":"土","植料":"土","营养液":"液体肥","灯":"灯泡 led","补光":"生长灯","水壶":"浇水壶","浇花":"浇水壶","浇水":"浇水壶","喷壶":"浇水壶","架子":"架","花架":"植物架","黑胶":"唱片","音乐":"唱片 唱片机","音响":"唱片机","播放器":"唱片机","家电":"电器","花瓶":"花瓶 瓶","摆件":"家居装饰","装饰":"家居装饰","热水壶":"电热水壶","隔断":"隔断帘","帘子":"隔断帘","窗帘":"隔断帘","屏风":"隔断帘","挡帘":"隔断帘","烧水":"电热水壶","保温杯":"保温壶","毛球":"去毛球器","酒瓶":"空酒瓶","土":"土 植料 珍珠岩","工具":"园艺套装","宜家":"ikea","绿萝":"pothos","免费送":"免费"};
 const norm=s=>String(s??"").toLowerCase().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[\s,，。、;；:：()（）\-_/·.]+/g,"");
 function hay(i){return norm([i.code,i.name,i.category,i.condition,i.note,i.status,+i.price===0?"免费":""].join(" "))}
@@ -191,7 +192,7 @@ function openView(code){
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-c],[data-code],#onlyOn");if(!t)return;
   if(t.id==="onlyOn"){onlyOn=!onlyOn;render()}
-  else if(t.dataset.c){e.preventDefault();const fromPoster=t.id==="poster";cat=t.dataset.c;history.replaceState(null,"",cat==="IKEA"?"#ikea":location.pathname+location.search);render();if(fromPoster)$("cats").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(t.dataset.c){e.preventDefault();const fromPoster=t.id==="poster";cat=t.dataset.c;if(cat==="IKEA")track(fromPoster?"宜家专场-点海报":"宜家专场-点按钮","打开宜家专场");history.replaceState(null,"",cat==="IKEA"?"#ikea":location.pathname+location.search);render();if(fromPoster)$("cats").scrollIntoView({behavior:"smooth",block:"start"})}
   else openView(t.dataset.code);
 });
 const desktop=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
