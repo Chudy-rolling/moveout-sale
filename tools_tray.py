@@ -1,6 +1,7 @@
 # 模版2「白卡陈列」：斜放的白色条纹卡片当底座，上面按网格摆闲置抠图，底部大字。
 # 用法：python3 tools_tray.py OUT_DIR [CODE1,CODE2,...] [--title "MOVE OUT|SALE|1/27"] [--date "12 / 2026"]
 #        [--top "第一行|第二行|第三行"]（中上小字） [--note "右下小字"] [--tl "IKEA|宜家专场|完整清单见网站"]（左上角，第一行英文会放大）
+# 横版（网站顶部海报入口）：加 --wide，出 tray-wide.png，存成 img/poster-xxx-wide.jpg 并写进 items.json 的 shop.poster
 # 预告版：--title "PRE-ORDER|NOW|1/20" --tl "IKEA|宜家专场|完整清单见网站" --top "毕业回国闲置|JSQ 自提|Jersey City, NJ 07306" --date "" --note "现在付定金预订 · 1/20 起取货" --big F02
 #   不给编号就用 items.json 的 shop.trayPicks，没有就取在售里有实拍图、价格最高的 9 件
 #   抠图缓存在 img/cut/CODE.png；没有缓存会用 rembg 现抠（需 pip install "rembg[cpu]"）
@@ -19,7 +20,9 @@ date = opt('--date', '12 / 2026')  # 左下小字，给空字符串就不显示
 top = opt('--top', '毕业回国 · 闲置清仓|1月27日前全部出|Jersey City 自提').split('|')
 note = opt('--note', '')
 tl = opt('--tl', 'JSQ')
-big = set(opt('--big', '').split(','))  # 重点物品放大 1.35 倍，如 --big F02
+big = set(opt('--big', '').split(','))
+wide = '--wide' in args
+if wide: args.remove('--wide')  # 横版 1600×860，用于网站顶部海报入口  # 重点物品放大 1.35 倍，如 --big F02
 
 data = json.load(open(os.path.join(repo, 'items.json')))
 items = {i['code']: i for i in data['items']}
@@ -47,7 +50,8 @@ def cutout(code):
     o = Image.fromarray(a); o = o.crop(o.getbbox()); o.thumbnail((800, 800))
     os.makedirs(os.path.dirname(p), exist_ok=True); o.save(p, optimize=True); return o
 
-S = 2; W, H = 1080 * S, 1440 * S
+S = 2; W0, H0 = (1600, 860) if wide else (1080, 1440); W, H = W0 * S, H0 * S
+Z = 0.78 if wide else 1  # 卡片和物品的缩放
 RED = (255, 36, 66)
 FB = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 FS = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
@@ -56,9 +60,9 @@ F = lambda f, sz: ImageFont.truetype(f, sz * S, index=2 if f == FC else 0)
 
 img = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(img)
 c, s = math.cos(math.radians(30)), math.sin(math.radians(30))
-L, Wd = 1000 * S, 560 * S; ox, oy = -50 * S, 790 * S
+L, Wd = 1000 * S * Z, 560 * S * Z; ox, oy = ((690, 530) if wide else (-50, 790)); ox, oy = ox * S, oy * S
 def P(u, v, z=0): return (ox + (u + v) * c, oy + (-u + v) * s - z)
-def rrect(r=44 * S, n=10):
+def rrect(r=44 * S * Z, n=10):
     pts = []
     for cu, cv, a0 in [(L - r, r, -90), (L - r, Wd - r, 0), (r, Wd - r, 90), (r, r, 180)]:
         for k in range(n + 1):
@@ -66,6 +70,7 @@ def rrect(r=44 * S, n=10):
     return pts
 
 # 文字层
+XR = W0 - 34; MX = 420 if wide else 560  # 右对齐边、中间一列的位置
 fc = F(FC, 22)
 tls = tl.split('|'); y = 36
 if len(tls) > 1 and all(ord(ch) < 128 for ch in tls[0]):  # 第一行英文就放大，如 IKEA
@@ -75,14 +80,20 @@ for k, line in enumerate(tls):
 y = 34  # 中上：前两行放大（毕业回国闲置、地点自提），后面小字
 for k, line in enumerate(top):
     lg = k < 2 and len(top) > 2
-    d.text((560 * S, y * S), line, font=F(FC, 30 if lg else 22), fill=RED); y += 42 if lg else 32
-d.text((1046 * S, 36 * S), '小红书 9491806204', font=fc, fill=RED, anchor='ra')
+    d.text((MX * S, y * S), line, font=F(FC, 30 if lg else 22), fill=RED); y += 42 if lg else 32
+d.text((XR * S, 36 * S), '小红书 9491806204', font=fc, fill=RED, anchor='ra')
 if date: d.text((34 * S, 1072 * S), date, font=fc if any(ord(ch) > 127 for ch in date) else F(FS, 22), fill=RED)
-d.text((1046 * S, 1072 * S), note or f'{len(codes)} 件 · 更多见主页', font=F(FC, 26), fill=RED, anchor='ra')
-fb = F(FB, 170)
-d.text((30 * S, 1100 * S), title[0], font=fb, fill=RED)
-d.text((30 * S, 1242 * S), title[1], font=fb, fill=RED)
-if len(title) > 2: d.text((1050 * S, 1242 * S), title[2], font=fb, fill=RED, anchor='ra')
+if wide:  # 横版：说明和大字都靠左，卡片在右边压住大字一角
+    d.text((34 * S, 500 * S), note or f'{len(codes)} 件 · 更多见主页', font=F(FC, 26), fill=RED)
+    fb = F(FB, 140)
+    d.text((28 * S, 548 * S), title[0], font=fb, fill=RED)
+    d.text((28 * S, 668 * S), '  '.join(title[1:]), font=fb, fill=RED)
+else:
+    d.text((1046 * S, 1072 * S), note or f'{len(codes)} 件 · 更多见主页', font=F(FC, 26), fill=RED, anchor='ra')
+    fb = F(FB, 170)
+    d.text((30 * S, 1100 * S), title[0], font=fb, fill=RED)
+    d.text((30 * S, 1242 * S), title[1], font=fb, fill=RED)
+    if len(title) > 2: d.text((1050 * S, 1242 * S), title[2], font=fb, fill=RED, anchor='ra')
 
 # 卡片底座：厚度 + 面 + 条纹
 face = [P(u, v) for u, v in rrect()]
@@ -105,14 +116,14 @@ for n, k in enumerate(order):
     u = max(us[col] - 0.08, 0.06) if k in big else us[col]
     place.append((k, u * L, v * Wd, r))
 place.sort(key=lambda t: P(t[1], t[2])[1])
-lab = F(FS, 19); labels = []
+lab = F(FS, 17 if wide else 19); labels = []
 for k, u, v, r in place:
     x, y = P(u, v); im = cuts[k]
-    t = (225 if r == 0 else 200) * S  # 按面积统一大小：宽的物品（椅子、盘子）不会被缩得很小
+    t = (225 if r == 0 else 200) * S * Z  # 按面积统一大小：宽的物品（椅子、盘子）不会被缩得很小
     sc = t / math.sqrt(im.width * im.height); w, h = im.width * sc, im.height * sc
-    hmax = (250 if r == 0 else 212) * S
+    hmax = (250 if r == 0 else 212) * S * Z
     if h > hmax: w, h = w * hmax / h, hmax
-    if w > 250 * S: w, h = 250 * S, h * 250 * S / w
+    if w > 250 * S * Z: w, h = 250 * S * Z, h * 250 * S * Z / w
     if k in big: w, h = w * 1.35, h * 1.35
     im = im.resize((int(w), int(h)), Image.LANCZOS)
     sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).ellipse([x - w * .5, y - w * .13, x + w * .5, y + w * .13], fill=70)
@@ -122,5 +133,6 @@ for k, x, y in labels:
     p = items[k].get('price') or 0
     d.text((x, y + 8 * S), f"{k} · {'FREE' if not p else '$' + str(p)}", font=lab, fill=RED, anchor='ma')
 
-img.resize((1080, 1440), Image.LANCZOS).save(os.path.join(out, 'tray.png'))
-print('tray.png', codes)
+fn = 'tray-wide.png' if wide else 'tray.png'
+img.resize((W0, H0), Image.LANCZOS).save(os.path.join(out, fn))
+print(fn, codes)

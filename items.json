@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-08T19:50:02-05:00",
+  "updated": "2026-12-08T20:09:24-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -13,7 +13,12 @@
   ],
   "xhsUrl": "https://www.xiaohongshu.com/user/profile/6020e97f0000000001003dd5",
   "lastSync": "2026-12-08T11:55:00-05:00",
-  "previewNote": "预告 · 可付定金预订，1/20 后取货"
+  "previewNote": "预告 · 可付定金预订，1/20 后取货",
+  "poster": {
+   "img": "img/poster-ikea-wide.jpg",
+   "cat": "IKEA",
+   "alt": "IKEA 宜家专场预告：现在付定金预订，1/20 起 JSQ 自提"
+  }
  },
  "items": [
   {
