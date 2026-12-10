@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-09T23:51:21-05:00",
+  "updated": "2026-12-09T23:55:50-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -1312,22 +1312,6 @@
    "photos": []
   },
   {
-   "code": "K15",
-   "name": "IKEA RINNIG 隔热手套",
-   "short": "隔热手套",
-   "status": "预告",
-   "price": 2,
-   "category": "厨房",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K15-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
    "code": "H06",
    "name": "IKEA TOKABO 蘑菇玻璃台灯",
    "short": "蘑菇台灯",
@@ -1492,7 +1476,7 @@
    "name": "IKEA UPPDATERA 收纳盒（绿）24×17",
    "short": "绿色收纳盒",
    "status": "预告",
-   "price": 2,
+   "price": 1,
    "category": "其他",
    "condition": "",
    "note": "",
