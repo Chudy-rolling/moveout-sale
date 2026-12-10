@@ -1184,7 +1184,7 @@
    "photos": [
     "img/K06-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K07",
@@ -1216,7 +1216,7 @@
    "photos": [
     "img/K08-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K09",
@@ -1232,7 +1232,7 @@
    "photos": [
     "img/K09-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K10",
@@ -1264,7 +1264,7 @@
    "photos": [
     "img/K11-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K12",
@@ -1280,7 +1280,7 @@
    "photos": [
     "img/K12-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K13",
@@ -1296,7 +1296,7 @@
    "photos": [
     "img/K13-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K14",
@@ -1325,7 +1325,7 @@
    "photos": [
     "img/K15-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "H06",
@@ -1421,7 +1421,7 @@
    "photos": [
     "img/H11-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "E04",
@@ -1437,7 +1437,7 @@
    "photos": [
     "img/E04-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "X03",
@@ -1469,7 +1469,7 @@
    "photos": [
     "img/X04-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网）"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "X05",
@@ -1485,7 +1485,7 @@
    "photos": [
     "img/X05-ref.jpg"
    ],
-   "photoLabel": "参考图（实物为粉色）"
+   "photoLabel": "参考图，实物为粉色"
   },
   {
    "code": "X06",
@@ -1501,7 +1501,7 @@
    "photos": [
     "img/X06-ref.jpg"
    ],
-   "photoLabel": "参考图（实物为绿色）"
+   "photoLabel": "参考图，实物为绿色"
   },
   {
    "code": "X07",
