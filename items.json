@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-09T16:56:41-05:00",
+  "updated": "2026-12-09T23:01:00-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -170,7 +170,7 @@
   {
    "code": "A10",
    "name": "可旋转植物架",
-   "status": "在售",
+   "status": "已预订",
    "price": 10,
    "category": "植物/园艺",
    "condition": "",
@@ -184,7 +184,8 @@
    "soldPrice": null,
    "listedTs": "2026-11-25T15:15:00-05:00",
    "fbTitle": "5-Tier Wooden Plant Stand with Wheels",
-   "fbPrice": 12
+   "fbPrice": 12,
+   "privateNote": "已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9"
   },
   {
    "code": "A11",
@@ -283,7 +284,7 @@
   {
    "code": "H02",
    "name": "焦糖色釉复古陶瓷壶花瓶",
-   "status": "在售",
+   "status": "已预订",
    "price": 10,
    "category": "家居装饰",
    "condition": "",
@@ -297,7 +298,8 @@
    "listedTs": "2026-11-25T21:30:00-05:00",
    "short": "焦糖釉复古陶瓷壶",
    "fbTitle": "Vintage Caramel Glaze Ceramic Pitcher Vase",
-   "fbPrice": 10
+   "fbPrice": 10,
+   "privateNote": "已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9"
   },
   {
    "code": "H03",
@@ -438,7 +440,7 @@
   {
    "code": "H05",
    "name": "IKEA HOLMÖ 纸灯罩落地灯",
-   "status": "在售",
+   "status": "已预订",
    "price": 0,
    "category": "家居装饰",
    "condition": "灯罩纸有几处破损，已用胶带粘好，不影响使用",
@@ -451,7 +453,8 @@
    ],
    "listedTs": "2026-11-25T21:55:01-05:00",
    "soldPrice": null,
-   "photoLabel": "参考图，非实拍"
+   "photoLabel": "参考图，非实拍",
+   "privateNote": "已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9"
   },
   {
    "code": "F01",
@@ -1129,7 +1132,7 @@
    "code": "F03",
    "name": "IKEA KRÖNIKÖR 开放式置物架（红色）",
    "short": "红色置物架",
-   "status": "预告",
+   "status": "已预订",
    "price": 25,
    "category": "家具",
    "condition": "",
@@ -1140,7 +1143,7 @@
     "img/F03-ref.jpg"
    ],
    "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $34.99"
+   "privateNote": "IKEA 原价 $34.99；已收定金 $12.5（总价 $25），12/9"
   },
   {
    "code": "F04",
@@ -1394,7 +1397,7 @@
    "code": "H10",
    "name": "IKEA TÅNUM 小地毯 60×90",
    "short": "小地毯",
-   "status": "预告",
+   "status": "已预订",
    "price": 6,
    "category": "家居装饰",
    "condition": "",
@@ -1404,7 +1407,7 @@
    "photos": [
     "img/H10-ref.jpg"
    ],
-   "privateNote": "IKEA 原价 $10.77",
+   "privateNote": "IKEA 原价 $10.77；已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9",
    "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
