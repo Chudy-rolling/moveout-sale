@@ -61,6 +61,7 @@ button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .sold .ph img{filter:grayscale(1);opacity:.55}
 .stamp{position:absolute;inset:0;display:grid;place-items:center}
 .stamp span{border:3px solid var(--terra);color:var(--terra);font-weight:700;font-size:22px;padding:4px 14px;transform:rotate(-12deg);background:var(--card)}
+.stamp.res span{border-color:#e8890c;color:#e8890c}
 .empty{padding:48px 16px;text-align:center;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:22px}
 dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
@@ -164,7 +165,7 @@ function render(){
     return `<button class="item${sold?" sold":""}" data-code="${esc(i.code)}">
     <div class="ph">${p?`<img src="${esc(p)}" alt="${esc(i.name)}" loading="lazy">`:`<div class="none">照片稍后补上</div>`}
     <span class="tag">${esc(money(i.price))}</span><span class="code">${esc(i.code)}</span>${i.photoLabel?`<span class="ref">${esc(i.photoLabel)}</span>`:""}
-    ${sold?`<div class="stamp"><span>${res?"已预订":"已售出"}</span></div>`:""}</div>
+    ${sold?`<div class="stamp${res?" res":""}"><span>${res?"已预订":"已售出"}</span></div>`:""}</div>
     <div class="info"><strong>${esc(i.name)}</strong>${i.condition?`<small>${esc(i.condition)}</small>`:""}${i.note?`<span class="desc">${esc(i.note)}</span>`:""}
     ${i.status==="预告"?`<span class="st pre">${esc(PRE())}</span>`:""}</div></button>`}).join(""):`<div class="empty">${query?"没找到相关的东西，换个说法试试，或者私信问我":"这个分类暂时没有在售的东西。"}</div>`;
   const upd=!shop.updated?"":/^\d{4}-\d\d-\d\d$/.test(shop.updated)?(+shop.updated.slice(5,7))+"/"+(+shop.updated.slice(8,10)):new Date(shop.updated).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
