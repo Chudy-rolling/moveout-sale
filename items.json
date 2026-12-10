@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-09T23:10:52-05:00",
+  "updated": "2026-12-09T23:17:02-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -184,8 +184,7 @@
    "soldPrice": null,
    "listedTs": "2026-11-25T15:15:00-05:00",
    "fbTitle": "5-Tier Wooden Plant Stand with Wheels",
-   "fbPrice": 12,
-   "privateNote": "已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9"
+   "fbPrice": 12
   },
   {
    "code": "A11",
@@ -298,8 +297,7 @@
    "listedTs": "2026-11-25T21:30:00-05:00",
    "short": "焦糖釉复古陶瓷壶",
    "fbTitle": "Vintage Caramel Glaze Ceramic Pitcher Vase",
-   "fbPrice": 10,
-   "privateNote": "已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9"
+   "fbPrice": 10
   },
   {
    "code": "H03",
@@ -433,7 +431,6 @@
    ],
    "soldPrice": 3,
    "listedTs": "2026-11-25T21:30:00-05:00",
-   "privateNote": "FB",
    "fbTitle": "Electric Fabric Shaver",
    "fbPrice": 3
   },
@@ -453,8 +450,7 @@
    ],
    "listedTs": "2026-11-25T21:55:01-05:00",
    "soldPrice": null,
-   "photoLabel": "参考图，非实拍",
-   "privateNote": "已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9"
+   "photoLabel": "参考图，非实拍"
   },
   {
    "code": "F01",
@@ -548,8 +544,7 @@
     "img/C02-mx9isw7y.jpg"
    ],
    "listedTs": "2026-12-04T21:53:43.505Z",
-   "soldPrice": 25,
-   "privateNote": "现金"
+   "soldPrice": 25
   },
   {
    "code": "V01",
@@ -1125,8 +1120,7 @@
     "img/F02-ref.jpg",
     "img/F02-ref2.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 椅 $199 + 章鱼 $21.56"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "F03",
@@ -1142,8 +1136,7 @@
    "photos": [
     "img/F03-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $34.99；小红书买家（见提醒）·已收定金 $12.5，取货时收尾款 $12.5（总价 $25），12/9"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "F04",
@@ -1159,8 +1152,7 @@
    "photos": [
     "img/F04-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $16.33/把"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K04",
@@ -1176,8 +1168,7 @@
    "photos": [
     "img/K04-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $38.10"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K06",
@@ -1190,8 +1181,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $10.78"
+   "photos": []
   },
   {
    "code": "K07",
@@ -1207,8 +1197,7 @@
    "photos": [
     "img/K07-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $15.93"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "K08",
@@ -1221,8 +1210,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $6.46"
+   "photos": []
   },
   {
    "code": "K09",
@@ -1235,8 +1223,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $6.38"
+   "photos": []
   },
   {
    "code": "K10",
@@ -1252,7 +1239,6 @@
    "photos": [
     "img/K10-ref.jpg"
    ],
-   "privateNote": "IKEA 原价 $5.38",
    "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
@@ -1266,8 +1252,7 @@
    "note": "玻璃 + 不锈钢",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $4.30"
+   "photos": []
   },
   {
    "code": "K12",
@@ -1280,8 +1265,7 @@
    "note": "两件套 + 34×24 单块 ×2，一起出",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $3.22 + $3.80×2"
+   "photos": []
   },
   {
    "code": "K13",
@@ -1294,8 +1278,7 @@
    "note": "24cm",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $2.15"
+   "photos": []
   },
   {
    "code": "K14",
@@ -1308,8 +1291,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $8.70"
+   "photos": []
   },
   {
    "code": "K15",
@@ -1322,8 +1304,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $4.34"
+   "photos": []
   },
   {
    "code": "H06",
@@ -1339,8 +1320,7 @@
    "photos": [
     "img/H06-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $19.40"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "H07",
@@ -1356,8 +1336,7 @@
    "photos": [
     "img/H07-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $48.52 + $13.60"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "H08",
@@ -1373,8 +1352,7 @@
    "photos": [
     "img/H08-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $10.77 + $9.71"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "H09",
@@ -1390,7 +1368,6 @@
    "photos": [
     "img/H09-ref.jpg"
    ],
-   "privateNote": "IKEA 原价 $10.77",
    "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
@@ -1407,7 +1384,6 @@
    "photos": [
     "img/H10-ref.jpg"
    ],
-   "privateNote": "IKEA 原价 $10.77；已收定金 $13（A10+H10+H02+H05 一单，总价 $26），12/9",
    "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
@@ -1421,8 +1397,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $4.99；之后可以和酒杯一起出"
+   "photos": []
   },
   {
    "code": "E04",
@@ -1435,8 +1410,7 @@
    "note": "210 流明，烛台灯泡",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $6.46"
+   "photos": []
   },
   {
    "code": "X03",
@@ -1452,8 +1426,7 @@
    "photos": [
     "img/X03-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍",
-   "privateNote": "IKEA 原价 $17.25"
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "X04",
@@ -1466,8 +1439,7 @@
    "note": "共 2 个，每个 $2",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $2.15/个"
+   "photos": []
   },
   {
    "code": "X05",
@@ -1480,8 +1452,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $2.15"
+   "photos": []
   },
   {
    "code": "X06",
@@ -1494,8 +1465,7 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": [],
-   "privateNote": "IKEA 原价 $3.26"
+   "photos": []
   },
   {
    "code": "X07",

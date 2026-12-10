@@ -195,9 +195,34 @@ async function gh(path,opt={}){
   if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}
   return r.json();
 }
+// 私密备注（买家、定金、原价）存在私有仓库 moveout-private/private.json，公开的 items.json 不留备注
+const PAPI="https://api.github.com/repos/Chudy-rolling/moveout-private/contents/private.json";
+let priv={notes:{}},psha="",privOk=false;
+async function ghp(opt={}){
+  const r=await fetch(PAPI+(opt.body?"":"?ref=main&t="+Date.now()),{...opt,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}
+  return r.json();
+}
+async function loadPriv(){
+  try{const j=await ghp();psha=j.sha;priv=JSON.parse(b64dec(j.content));priv.notes=priv.notes||{};privOk=true}
+  catch(e){if(e.status===404){priv={notes:{}};psha="";privOk=true}else{privOk=false;toast("读不到私密备注：令牌需要 moveout-private 的读写权限")}}
+}
+const stripNotes=d=>({...d,items:d.items.map(({privateNote,...i})=>i)});
+async function savePriv(msg){
+  const notes={};for(const i of data.items)if(i.privateNote)notes[i.code]=i.privateNote;
+  if(JSON.stringify(notes)===JSON.stringify(priv.notes))return;
+  if(!privOk)throw Object.assign(new Error("priv"),{status:"priv"});
+  const body={...priv,notes,updated:new Date().toISOString()};
+  let r;try{r=await ghp({method:"PUT",body:JSON.stringify({message:msg,content:b64enc(JSON.stringify(body,null,1)+"\n"),...(psha?{sha:psha}:{}),branch:"main"})})}
+  catch(e){if(e.status===401||e.status===403||e.status===404)e.status="priv";throw e}
+  psha=r.content.sha;priv=body;
+}
 async function load(){
   const j=await gh("items.json?ref=main&t="+Date.now());
-  sha=j.sha;data=JSON.parse(b64dec(j.content));render();
+  sha=j.sha;data=JSON.parse(b64dec(j.content));
+  await loadPriv();
+  for(const i of data.items){const n=priv.notes[i.code];if(n)i.privateNote=n}
+  render();
 }
 async function commit(msg,mutate){
   if(busy){toast("上一次保存还没完成，稍等一下");return false}
@@ -206,11 +231,13 @@ async function commit(msg,mutate){
     try{
       mutate(data);
       data.shop.updated=new Date().toISOString();
-      const r=await gh("items.json",{method:"PUT",body:JSON.stringify({message:msg,content:b64enc(JSON.stringify(data,null,1)+"\n"),sha,branch:"main"})});
+      await savePriv(msg);
+      const r=await gh("items.json",{method:"PUT",body:JSON.stringify({message:msg,content:b64enc(JSON.stringify(stripNotes(data),null,1)+"\n"),sha,branch:"main"})});
       sha=r.content.sha;busy=false;render();toast("已保存，买家页约 1 分钟后更新");return true;
     }catch(e){
       if(e.status===409&&attempt===0){await load();continue}
       busy=false;
+      if(e.status==="priv"){toast("备注没保存：令牌需要 moveout-private 的读写权限");await load();return false}
       if(e.status===401||e.status===403){toast("令牌无效或没有写入权限，请重新登录");logout()}
       else toast("保存失败，检查网络后再试一次");
       await load().catch(()=>{});return false;
