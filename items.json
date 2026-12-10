@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-09T23:47:52-05:00",
+  "updated": "2026-12-09T23:51:21-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -1181,7 +1181,10 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/K06-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "K07",
@@ -1210,7 +1213,10 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/K08-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "K09",
@@ -1223,7 +1229,10 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/K09-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "K10",
@@ -1252,7 +1261,10 @@
    "note": "玻璃 + 不锈钢",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/K11-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "K12",
@@ -1265,7 +1277,10 @@
    "note": "两件套 + 34×24 单块 ×2，一起出",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/K12-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "K13",
@@ -1278,7 +1293,10 @@
    "note": "24cm",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/K13-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "K14",
@@ -1304,7 +1322,10 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/K15-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "H06",
@@ -1394,10 +1415,13 @@
    "price": 2,
    "category": "家居装饰",
    "condition": "",
-   "note": "",
+   "note": "有三个非常可爱的鸡尾酒杯，可以一起出",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/H11-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "E04",
@@ -1410,7 +1434,10 @@
    "note": "210 流明，烛台灯泡",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/E04-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "X03",
@@ -1439,7 +1466,10 @@
    "note": "共 2 个，每个 $2",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/X04-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网）"
   },
   {
    "code": "X05",
@@ -1452,7 +1482,10 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/X05-ref.jpg"
+   ],
+   "photoLabel": "参考图（实物为粉色）"
   },
   {
    "code": "X06",
@@ -1465,7 +1498,10 @@
    "note": "",
    "listedAt": null,
    "soldAt": null,
-   "photos": []
+   "photos": [
+    "img/X06-ref.jpg"
+   ],
+   "photoLabel": "参考图（实物为绿色）"
   },
   {
    "code": "X07",
