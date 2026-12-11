@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-11T00:43:08.762Z",
+  "updated": "2026-12-11T15:23:43-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -570,7 +570,7 @@
   {
    "code": "V02",
    "name": "Cute glasses clip necklace",
-   "status": "已售出",
+   "status": "待上架",
    "price": 2,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -580,12 +580,12 @@
    "vintedUrl": "https://www.vinted.com/items/11089808191",
    "photos": [],
    "listedAt": null,
-   "soldAt": "2026-12-09",
-   "soldPrice": 1.6,
-   "shipStatus": "待寄出",
+   "soldAt": null,
+   "soldPrice": null,
+   "shipStatus": null,
    "vintedChatUrl": "https://www.vinted.com/inbox/01a2477f-9152-761b-825e-2bea70677bb0",
-   "shipRemindedAt": "2026-12-09",
-   "soldChannel": "Vinted"
+   "shipRemindedAt": null,
+   "soldChannel": null
   },
   {
    "code": "V03",
