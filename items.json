@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-17T01:41:42-05:00",
+  "updated": "2026-12-17T16:28:11.108Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -582,7 +582,7 @@
    "name": "IKEA DYVLINGE 绿色旋转椅 + BLÅVINGAD 章鱼玩偶",
    "short": "旋转椅+章鱼",
    "status": "预告",
-   "price": 130,
+   "price": 120,
    "category": "家具",
    "condition": "",
    "note": "旋转椅和 50cm 黄色章鱼玩偶一起出，不单卖",
@@ -592,7 +592,8 @@
     "img/F02-ref.jpg",
     "img/F02-ref2.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "photoLabel": "参考图（宜家官网），非实拍",
+   "soldPrice": null
   },
   {
    "code": "F04",
