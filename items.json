@@ -22,248 +22,150 @@
  },
  "items": [
   {
-   "code": "A01",
-   "name": "彩叶芋 Caladium+ 做旧陶罐",
-   "status": "已售出",
-   "price": 15,
-   "category": "植物/园艺",
-   "condition": "休眠期，带盆",
-   "note": "冬季会休眠掉叶，块茎留土里，来年春天再发；陶罐很出片",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A01.jpg"
-   ],
-   "listedTs": "2026-11-25T15:15:00-05:00",
-   "soldPrice": 15
-  },
-  {
-   "code": "A02",
-   "name": "大仙女彩芋",
-   "status": "已售出",
-   "price": 8,
-   "category": "植物/园艺",
-   "condition": "健康，带黑色塑料盆",
-   "note": "颗粒土配好；冬天怕冷，交接时要包好",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A02.jpg"
-   ],
-   "soldPrice": 8,
-   "listedTs": "2026-11-25T15:15:00-05:00"
-  },
-  {
-   "code": "A03",
-   "name": "薄荷（奶白陶瓷盆）",
-   "status": "已售出",
-   "price": 4,
-   "category": "植物/园艺",
-   "condition": "健康，带盆",
-   "note": "2–3天浇一次水",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A03.jpg"
-   ],
-   "listedTs": "2026-11-25T15:15:00-05:00",
-   "soldPrice": 4
-  },
-  {
-   "code": "A04",
-   "name": "绿萝 Pothos（透明育苗盆）",
-   "status": "已售出",
-   "price": 2,
-   "category": "植物/园艺",
-   "condition": "健康",
-   "note": "长藤一根，好养",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A04.jpg"
-   ],
-   "soldPrice": 2,
-   "listedTs": "2026-11-25T15:15:00-05:00"
-  },
-  {
-   "code": "A05",
-   "name": "薄荷（黄色铁皮盆）",
-   "status": "已售出",
-   "price": 4,
-   "category": "植物/园艺",
-   "condition": "健康，带盆",
-   "note": "",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A05.jpg"
-   ],
-   "soldPrice": 4,
-   "listedTs": "2026-11-25T15:15:00-05:00"
-  },
-  {
-   "code": "A06",
-   "name": "园艺套装",
-   "status": "已售出",
-   "price": 3,
-   "category": "植物/园艺",
-   "condition": "部分已开封",
-   "note": "透明育苗盆一叠、珍珠岩、兰花植料、支撑杆",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-04",
-   "photos": [
-    "img/A06.jpg"
-   ],
-   "soldPrice": 3,
-   "listedTs": "2026-11-25T15:15:00-05:00"
-  },
-  {
-   "code": "A07",
-   "name": "液体肥 SUPERthrive Foliage-Pro",
-   "status": "已售出",
-   "price": 10,
-   "category": "植物/园艺",
-   "condition": "只用了一点点",
-   "note": "9-3-6 高氮配方，适合观叶植物，也能用于水培；32 oz（946 ml）装",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A07.jpg"
-   ],
-   "soldPrice": 10,
-   "listedTs": "2026-11-25T15:15:00-05:00"
-  },
-  {
-   "code": "A08",
-   "name": "IKEA 红色浇水壶",
-   "status": "已售出",
-   "price": 2,
-   "category": "植物/园艺",
-   "condition": "九成新",
-   "note": "细长嘴，好看又好用",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A08.jpg"
-   ],
-   "soldPrice": 2,
-   "listedTs": "2026-11-25T15:15:00-05:00"
-  },
-  {
-   "code": "A09",
-   "name": "全光谱 LED 植物生长灯泡 12W",
+   "code": "V38",
+   "name": "3-in-1 Outdoor Hiking Jacket + black fleece inner",
+   "category": "服饰鞋包",
+   "price": 20,
    "status": "在售",
-   "price": 3,
-   "category": "植物/园艺",
-   "condition": "带原盒",
-   "note": "E26 普通灯口，BR30，PPF 25",
-   "listedAt": "2026-11-25",
+   "condition": "很好",
+   "note": "品牌 wooye · 尺码 S / US 4-6",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11208653432",
+   "vintedUrl": "https://www.vinted.com/items/11208653432",
+   "listedAt": "2026-12-17"
+  },
+  {
+   "code": "V40",
+   "name": "Cute Plush Puppy Crossbody Phone Strap",
+   "category": "服饰鞋包",
+   "price": 1.8,
+   "status": "在售",
+   "condition": "很好",
+   "note": "",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11232415359",
+   "vintedUrl": "https://www.vinted.com/items/11232415359",
+   "listedAt": "2026-12-17"
+  },
+  {
+   "code": "V41",
+   "name": "Osprey Daylite 2L Waist Pack",
+   "category": "服饰鞋包",
+   "price": 15,
+   "status": "在售",
+   "condition": "良好",
+   "note": "品牌 Osprey",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11236954480",
+   "vintedUrl": "https://www.vinted.com/items/11236954480",
+   "listedAt": "2026-12-17"
+  },
+  {
+   "code": "K16",
+   "name": "NARITA 火锅烤肉多功能料理锅 4L",
+   "status": "在售",
+   "price": 20,
+   "category": "厨房",
+   "condition": "有使用痕迹",
+   "note": "美国 NARITA 电火锅，火锅 + 不粘烤盘两用，可调温，3–4 人刚好",
+   "listedAt": "2026-12-09",
    "soldAt": null,
    "photos": [
-    "img/A09.jpg"
+    "img/K16-ref.jpg",
+    "img/K16-ref-2.jpg",
+    "img/K16-ref-3.jpg"
    ],
    "soldPrice": null,
-   "listedTs": "2026-11-25T15:15:00-05:00",
-   "fbTitle": "12W full-spectrum LED grow light bulb",
-   "fbPrice": 2
+   "listedTs": "2026-12-09T16:39:38-05:00",
+   "fbTitle": null,
+   "fbPrice": null,
+   "photoLabel": "参考图，非实拍"
   },
   {
-   "code": "A10",
-   "name": "可旋转植物架",
-   "status": "已售出",
-   "price": 10,
-   "category": "植物/园艺",
-   "condition": "",
-   "note": "圆托盘可以旋转，轮子可调整位置，放墙角很省地方",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-10",
-   "photos": [
-    "img/A10.jpg",
-    "img/A10-2.jpg"
-   ],
-   "soldPrice": 10,
-   "listedTs": "2026-11-25T15:15:00-05:00",
-   "fbTitle": "5-Tier Wooden Plant Stand with Wheels",
-   "fbPrice": 12,
-   "fbRemindedAt": "2026-12-10"
-  },
-  {
-   "code": "A11",
-   "name": "一袋土",
-   "status": "送人/自留",
-   "price": 0,
-   "category": "植物/园艺",
-   "condition": "",
-   "note": "免费送，先到先得",
-   "listedAt": "2026-11-25",
-   "soldAt": null,
+   "code": "V35",
+   "name": "4 cute necklaces",
+   "category": "服饰鞋包",
+   "price": 6,
+   "status": "在售",
+   "condition": "很好",
+   "note": "",
    "photos": [],
-   "listedTs": "2026-11-25T16:00:00-05:00",
+   "channel": "Vinted",
+   "vintedId": "11146378942",
+   "vintedUrl": "https://www.vinted.com/items/11146378942",
+   "listedAt": "2026-12-09"
+  },
+  {
+   "code": "V36",
+   "name": "2 pair of ear clips",
+   "category": "服饰鞋包",
+   "price": 4,
+   "status": "在售",
+   "condition": "全新无吊牌",
+   "note": "",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11146343614",
+   "vintedUrl": "https://www.vinted.com/items/11146343614",
+   "listedAt": "2026-12-09"
+  },
+  {
+   "code": "K03",
+   "name": "IKEA VÖRDA 主厨刀 8 寸",
+   "short": "IKEA 主厨刀",
+   "status": "在售",
+   "price": 6,
+   "category": "厨房",
+   "condition": "良好",
+   "note": "很锋利，切菜切肉都好用",
+   "listedAt": "2026-12-07",
+   "listedTs": "2026-12-07T17:00:00-05:00",
+   "soldAt": null,
+   "photos": [
+    "img/K03-ref.jpg"
+   ],
+   "photoLabel": "参考图，非实拍",
+   "soldPrice": null,
+   "fbTitle": "IKEA knife",
+   "fbPrice": 6
+  },
+  {
+   "code": "C01",
+   "name": "XIAOLI踏雪寻梅新中式旗袍 - S码",
+   "status": "在售",
+   "price": 25,
+   "category": "服饰鞋包",
+   "condition": "仅穿过2次",
+   "note": "",
+   "listedAt": "2026-12-04",
+   "soldAt": null,
+   "photos": [
+    "img/C01-mx9iq7sg.jpg",
+    "img/C01-mx9iq90d.jpg"
+   ],
+   "listedTs": "2026-12-04T21:51:45.881Z",
    "soldPrice": null
   },
   {
-   "code": "A12",
-   "name": "薄荷（透明育苗盆）",
-   "status": "已售出",
-   "price": 2,
-   "category": "植物/园艺",
-   "condition": "",
-   "note": "",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-10",
+   "code": "X01",
+   "name": "露营椅",
+   "status": "在售",
+   "price": 8,
+   "category": "其他",
+   "condition": "99新",
+   "note": "藏青色露营椅",
+   "listedAt": "2026-12-04",
+   "soldAt": null,
    "photos": [
-    "img/A14-mwwueat1.jpg"
+    "img/X01-mx9h0w6e.jpg"
    ],
-   "listedTs": "2026-11-25T16:00:00-05:00",
-   "soldPrice": 2
-  },
-  {
-   "code": "A13",
-   "name": "虎尾兰",
-   "status": "已售出",
-   "price": 2,
-   "category": "植物/园艺",
-   "condition": "",
-   "note": "",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-11-25",
-   "photos": [
-    "img/A15-mwwugi3w.jpg"
-   ],
-   "soldPrice": 2,
-   "listedTs": "2026-11-25T16:00:00-05:00"
-  },
-  {
-   "code": "A14",
-   "name": "虎尾兰",
-   "status": "已售出",
-   "price": 2,
-   "category": "植物/园艺",
-   "condition": "",
-   "note": "",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-10",
-   "photos": [
-    "img/A16-mwwuhxtb.jpg"
-   ],
-   "listedTs": "2026-11-25T16:00:00-05:00",
-   "soldPrice": 2
-  },
-  {
-   "code": "A15",
-   "name": "石莲花",
-   "status": "已售出",
-   "price": 4,
-   "category": "植物/园艺",
-   "condition": "",
-   "note": "",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-04",
-   "photos": [
-    "img/A17-mwwuiovs.jpg"
-   ],
-   "listedTs": "2026-11-25T16:00:00-05:00",
-   "soldPrice": 4
+   "listedTs": "2026-12-04T21:03:58.153Z",
+   "soldPrice": null,
+   "fbTitle": "Embark Portable Folding Camping Chair",
+   "fbPrice": 8
   },
   {
    "code": "H01",
@@ -283,26 +185,6 @@
    "short": "凹凸点纹玻璃花瓶",
    "fbTitle": "Glass Vase",
    "fbPrice": 5
-  },
-  {
-   "code": "H02",
-   "name": "焦糖色釉复古陶瓷壶花瓶",
-   "status": "已售出",
-   "price": 10,
-   "category": "家居装饰",
-   "condition": "",
-   "note": "非常适合干花或者暖色系插花，买入价高",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-10",
-   "photos": [
-    "img/H02.jpg"
-   ],
-   "soldPrice": 10,
-   "listedTs": "2026-11-25T21:30:00-05:00",
-   "short": "焦糖釉复古陶瓷壶",
-   "fbTitle": "Vintage Caramel Glaze Ceramic Pitcher Vase",
-   "fbPrice": 10,
-   "fbRemindedAt": "2026-12-10"
   },
   {
    "code": "H03",
@@ -377,26 +259,6 @@
    "fbPrice": 5
   },
   {
-   "code": "K03",
-   "name": "IKEA VÖRDA 主厨刀 8 寸",
-   "short": "IKEA 主厨刀",
-   "status": "在售",
-   "price": 6,
-   "category": "厨房",
-   "condition": "良好",
-   "note": "很锋利，切菜切肉都好用",
-   "listedAt": "2026-12-07",
-   "listedTs": "2026-12-07T17:00:00-05:00",
-   "soldAt": null,
-   "photos": [
-    "img/K03-ref.jpg"
-   ],
-   "photoLabel": "参考图，非实拍",
-   "soldPrice": null,
-   "fbTitle": "IKEA knife",
-   "fbPrice": 6
-  },
-  {
    "code": "E01",
    "name": "唱片机",
    "status": "在售",
@@ -410,146 +272,22 @@
    "listedTs": "2026-11-25T16:00:00-05:00"
   },
   {
-   "code": "E02",
-   "name": "唱片",
-   "status": "待上架",
-   "price": null,
-   "category": "电器/数码",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": []
-  },
-  {
-   "code": "E03",
-   "name": "电动去毛球器",
-   "status": "已售出",
+   "code": "A09",
+   "name": "全光谱 LED 植物生长灯泡 12W",
+   "status": "在售",
    "price": 3,
-   "category": "电器/数码",
-   "condition": "",
-   "note": "原盒和配件都在，秋冬必备，是时候给毛衣们剃毛了！",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-05",
-   "photos": [
-    "img/E03.jpg"
-   ],
-   "soldPrice": 3,
-   "listedTs": "2026-11-25T21:30:00-05:00",
-   "fbTitle": "Electric Fabric Shaver",
-   "fbPrice": 3
-  },
-  {
-   "code": "H05",
-   "name": "IKEA HOLMÖ 纸灯罩落地灯",
-   "status": "送人/自留",
-   "price": 0,
-   "category": "家居装饰",
-   "condition": "灯罩纸有几处破损，已用胶带粘好，不影响使用",
-   "note": "因为灯罩有破损痕迹（见第 2 张实拍），所以免费送，先到先得；E26 灯口；需要自己来搬",
+   "category": "植物/园艺",
+   "condition": "带原盒",
+   "note": "E26 普通灯口，BR30，PPF 25",
    "listedAt": "2026-11-25",
    "soldAt": null,
    "photos": [
-    "img/H05-ref.jpg",
-    "img/H05-2.jpg"
+    "img/A09.jpg"
    ],
-   "listedTs": "2026-11-25T21:55:01-05:00",
    "soldPrice": null,
-   "photoLabel": "参考图，非实拍"
-  },
-  {
-   "code": "F01",
-   "name": "顶天立地伸缩杆隔断帘（全套）",
-   "status": "已售出",
-   "price": 5,
-   "category": "家具",
-   "condition": "已拆好打包，随时可取",
-   "note": "免打孔，杆子可伸缩调高度；白色杆子 + 米灰色帘子两片，适合隔出床位或分隔房间；离得近的话可以帮忙上门安装",
-   "listedAt": "2026-11-25",
-   "soldAt": "2026-12-07",
-   "photos": [
-    "img/F01-ref.jpg"
-   ],
-   "listedTs": "2026-11-25T22:01:39-05:00",
-   "soldPrice": 5,
-   "photoLabel": "参考图，非实拍",
-   "fbTitle": "Floor-to-Ceiling Tension Rod Room Divider Curtain",
-   "fbPrice": 5,
-   "soldChannel": "FB"
-  },
-  {
-   "code": "X01",
-   "name": "露营椅",
-   "status": "在售",
-   "price": 8,
-   "category": "其他",
-   "condition": "99新",
-   "note": "藏青色露营椅",
-   "listedAt": "2026-12-04",
-   "soldAt": null,
-   "photos": [
-    "img/X01-mx9h0w6e.jpg"
-   ],
-   "listedTs": "2026-12-04T21:03:58.153Z",
-   "soldPrice": null,
-   "fbTitle": "Embark Portable Folding Camping Chair",
-   "fbPrice": 8
-  },
-  {
-   "code": "X02",
-   "name": "洗衣袋套装",
-   "status": "已售出",
-   "price": 1,
-   "category": "其他",
-   "condition": "Good Condition",
-   "note": "不同尺寸的洗衣袋套装",
-   "listedAt": "2026-12-04",
-   "soldAt": "2026-12-06",
-   "photos": [
-    "img/X02-mx9hgqck.jpg"
-   ],
-   "listedTs": "2026-12-04T21:16:01.706Z",
-   "soldPrice": 1.5,
-   "vintedId": "11099925216",
-   "vintedUrl": "https://www.vinted.com/items/11099925216",
-   "vintedPrice": 1.5,
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a24790-6b07-75bf-9e61-6831534147d0",
-   "shipStatus": "已完成",
-   "soldChannel": "Vinted"
-  },
-  {
-   "code": "C01",
-   "name": "XIAOLI踏雪寻梅新中式旗袍 - S码",
-   "status": "在售",
-   "price": 25,
-   "category": "服饰鞋包",
-   "condition": "仅穿过2次",
-   "note": "",
-   "listedAt": "2026-12-04",
-   "soldAt": null,
-   "photos": [
-    "img/C01-mx9iq7sg.jpg",
-    "img/C01-mx9iq90d.jpg"
-   ],
-   "listedTs": "2026-12-04T21:51:45.881Z",
-   "soldPrice": null
-  },
-  {
-   "code": "C02",
-   "name": "OfAkiva“虞美人”印花旗袍 - S码",
-   "status": "已售出",
-   "price": 25,
-   "category": "服饰鞋包",
-   "condition": "仅穿过3次",
-   "note": "",
-   "listedAt": "2026-12-04",
-   "soldAt": "2026-12-06",
-   "photos": [
-    "img/C02-mx9isv22.jpg",
-    "img/C02-mx9isw7y.jpg"
-   ],
-   "listedTs": "2026-12-04T21:53:43.505Z",
-   "soldPrice": 25
+   "listedTs": "2026-11-25T15:15:00-05:00",
+   "fbTitle": "12W full-spectrum LED grow light bulb",
+   "fbPrice": 2
   },
   {
    "code": "V01",
@@ -568,26 +306,6 @@
    "soldPrice": null
   },
   {
-   "code": "V02",
-   "name": "Cute glasses clip necklace",
-   "status": "送人/自留",
-   "price": 2,
-   "category": "服饰鞋包",
-   "condition": "很好",
-   "note": "",
-   "channel": "Vinted",
-   "vintedId": "11089808191",
-   "vintedUrl": "https://www.vinted.com/items/11089808191",
-   "photos": [],
-   "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null,
-   "shipStatus": null,
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a2477f-9152-761b-825e-2bea70677bb0",
-   "shipRemindedAt": null,
-   "soldChannel": null
-  },
-  {
    "code": "V03",
    "name": "Brown belt",
    "status": "在售",
@@ -602,26 +320,6 @@
    "listedAt": null,
    "soldAt": null,
    "soldPrice": null
-  },
-  {
-   "code": "V04",
-   "name": "Black belt",
-   "status": "已售出",
-   "price": 3.6,
-   "category": "服饰鞋包",
-   "condition": "很好",
-   "note": "尺码 Adjustable",
-   "channel": "Vinted",
-   "vintedId": "11089791952",
-   "vintedUrl": "https://www.vinted.com/items/11089791952",
-   "photos": [],
-   "listedAt": null,
-   "soldAt": "2026-12-17",
-   "soldPrice": 3.6,
-   "soldChannel": "Vinted",
-   "shipStatus": "待寄出",
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a275ef-2f35-7b6d-87f9-15135f7e2713",
-   "shipRemindedAt": "2026-12-17"
   },
   {
    "code": "V05",
@@ -654,25 +352,6 @@
    "listedAt": null,
    "soldAt": null,
    "soldPrice": null
-  },
-  {
-   "code": "V07",
-   "name": "Plush hat",
-   "status": "已售出",
-   "price": 2,
-   "category": "服饰鞋包",
-   "condition": "很好",
-   "note": "尺码 M",
-   "channel": "Vinted",
-   "vintedId": "11089743251",
-   "vintedUrl": "https://www.vinted.com/items/11089743251",
-   "photos": [],
-   "listedAt": null,
-   "soldAt": "2026-12-06",
-   "soldPrice": 2,
-   "shipStatus": "已完成",
-   "soldChannel": "Vinted",
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a24dc7-db2f-73b4-97ca-288462dc1429"
   },
   {
    "code": "V08",
@@ -819,25 +498,6 @@
    "soldPrice": null
   },
   {
-   "code": "V17",
-   "name": "Two pairs of calf socks",
-   "status": "已售出",
-   "price": 3,
-   "category": "服饰鞋包",
-   "condition": "全新带吊牌",
-   "note": "品牌 Tadashi · 尺码 S | 5-7.5",
-   "channel": "Vinted",
-   "vintedId": "11088666395",
-   "vintedUrl": "https://www.vinted.com/items/11088666395",
-   "photos": [],
-   "listedAt": null,
-   "soldAt": "2026-12-09",
-   "soldPrice": 3,
-   "shipStatus": "已寄出",
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a25978-1538-787c-87a2-3ac135c5d03a",
-   "soldChannel": "Vinted"
-  },
-  {
    "code": "V18",
    "name": "Blue and purple handmade scarf",
    "status": "在售",
@@ -868,26 +528,6 @@
    "listedAt": null,
    "soldAt": null,
    "soldPrice": null
-  },
-  {
-   "code": "V20",
-   "name": "UO BDG red jeans",
-   "status": "已售出",
-   "price": 5,
-   "category": "服饰鞋包",
-   "condition": "很好",
-   "note": "品牌 Urban Outfitters · 尺码 XS / US 2",
-   "channel": "Vinted",
-   "vintedId": "11088044915",
-   "vintedUrl": "https://www.vinted.com/items/11088044915",
-   "photos": [],
-   "listedAt": null,
-   "soldAt": "2026-12-17",
-   "soldPrice": 4.3,
-   "soldChannel": "Vinted",
-   "shipStatus": "待寄出",
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a27ea4-50c0-7353-9bd5-54ffcbf652c4",
-   "shipRemindedAt": "2026-12-17"
   },
   {
    "code": "V21",
@@ -922,20 +562,843 @@
    "soldPrice": null
   },
   {
-   "code": "V23",
-   "name": "Chinese embroidered brooch",
-   "status": "待上架",
-   "price": 8,
-   "category": "服饰鞋包",
-   "condition": "全新带吊牌",
-   "note": "",
-   "channel": "Vinted",
-   "vintedId": "11088899088",
-   "vintedUrl": "https://www.vinted.com/items/11088899088",
-   "photos": [],
+   "code": "E04",
+   "name": "IKEA LUNNOM LED 灯泡 E12（可调光）",
+   "short": "LED 灯泡",
+   "status": "预告",
+   "price": 2,
+   "category": "电器/数码",
+   "condition": "",
+   "note": "210 流明，烛台灯泡",
    "listedAt": null,
    "soldAt": null,
+   "photos": [
+    "img/E04-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "F02",
+   "name": "IKEA DYVLINGE 绿色旋转椅 + BLÅVINGAD 章鱼玩偶",
+   "short": "旋转椅+章鱼",
+   "status": "预告",
+   "price": 130,
+   "category": "家具",
+   "condition": "",
+   "note": "旋转椅和 50cm 黄色章鱼玩偶一起出，不单卖",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/F02-ref.jpg",
+    "img/F02-ref2.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "F04",
+   "name": "IKEA ADDE 椅子（白色）",
+   "short": "白椅子",
+   "status": "预告",
+   "price": 5,
+   "category": "家具",
+   "condition": "",
+   "note": "共 2 把，每把 $5，可叠放",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/F04-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "F05",
+   "name": "IKEA GLADOM 白色小圆桌（托盘边桌）",
+   "status": "预告",
+   "price": 8,
+   "category": "家具",
+   "condition": "",
+   "note": "桌面可以拿下来当托盘，放沙发边、床边都好看",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/F05-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "F06",
+   "name": "IKEA EKRAR 白色衣帽架",
+   "status": "预告",
+   "price": 8,
+   "category": "家具",
+   "condition": "",
+   "note": "落地式，挂外套、帽子、包",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/F06-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "H06",
+   "name": "IKEA TOKABO 蘑菇玻璃台灯",
+   "short": "蘑菇台灯",
+   "status": "预告",
+   "price": 10,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "乳白玻璃",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/H06-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "H07",
+   "name": "IKEA 床品：花卉被套 + 枕套 + 黄色床单（Full/Queen）",
+   "short": "床品套装",
+   "status": "预告",
+   "price": 15,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "STRANDLUMMER 被套枕套 + NATTJASMIN 床单，一起出",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/H07-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "H08",
+   "name": "IKEA 抱枕（OMMJÄNGE 抱枕套 + 枕芯）50×50",
+   "short": "抱枕",
+   "status": "预告",
+   "price": 8,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "粉/黄格纹，带枕芯",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/H08-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "H09",
+   "name": "IKEA SANDBRODD 浅绿毯子 130×170",
+   "short": "浅绿毯子",
+   "status": "预告",
+   "price": 5,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/H09-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "H11",
+   "name": "IKEA PÅLYCKE 夹式多用途架",
+   "short": "夹式置物架",
+   "status": "预告",
+   "price": 2,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "有三个非常可爱的鸡尾酒杯，可以一起出",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/H11-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K04",
+   "name": "IKEA 365+ 五件套不锈钢刀具",
+   "short": "五件套刀具",
+   "status": "预告",
+   "price": 18,
+   "category": "厨房",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K04-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K06",
+   "name": "IKEA ASPEKT 磨刀器",
+   "short": "磨刀器",
+   "status": "预告",
+   "price": 5,
+   "category": "厨房",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K06-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K07",
+   "name": "IKEA STOCKHOLM 2025 餐盘两件套（灰）",
+   "short": "灰色餐盘",
+   "status": "预告",
+   "price": 8,
+   "category": "厨房",
+   "condition": "",
+   "note": "一大一小两个",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K07-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K08",
+   "name": "IKEA SKOLÄST 伸缩水槽架",
+   "short": "水槽架",
+   "status": "预告",
+   "price": 3,
+   "category": "厨房",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K08-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K09",
+   "name": "IKEA BLANDA BLANK 不锈钢碗 20cm",
+   "short": "不锈钢碗",
+   "status": "预告",
+   "price": 2,
+   "category": "厨房",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K09-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K10",
+   "name": "IKEA GLADELIG 小盘（灰）20cm",
+   "short": "灰色小盘",
+   "status": "预告",
+   "price": 2,
+   "category": "厨房",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K10-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K11",
+   "name": "IKEA CITRONHAJ 油醋瓶",
+   "short": "油醋瓶",
+   "status": "预告",
+   "price": 1,
+   "category": "厨房",
+   "condition": "",
+   "note": "玻璃 + 不锈钢",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K11-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K12",
+   "name": "IKEA LEGITIM 砧板 3 块",
+   "short": "砧板 3 块",
+   "status": "预告",
+   "price": 3,
+   "category": "厨房",
+   "condition": "",
+   "note": "两件套 + 34×24 单块 ×2，一起出",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K12-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K13",
+   "name": "IKEA UPPFYLLD 沥水篮（绿）",
+   "short": "沥水篮",
+   "status": "预告",
+   "price": 1,
+   "category": "厨房",
+   "condition": "",
+   "note": "24cm",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K13-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "K14",
+   "name": "IKEA MÅNGYLTA 烤盘 33cm",
+   "short": "烤盘",
+   "status": "预告",
+   "price": 5,
+   "category": "厨房",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": []
+  },
+  {
+   "code": "X03",
+   "name": "IKEA TRIXIG 15 件工具套装",
+   "short": "工具套装",
+   "status": "预告",
+   "price": 10,
+   "category": "其他",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/X03-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "X04",
+   "name": "IKEA PÄRKLA 收纳袋 55×49×19",
+   "short": "收纳袋",
+   "status": "预告",
+   "price": 2,
+   "category": "其他",
+   "condition": "",
+   "note": "共 2 个，每个 $2",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/X04-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "X05",
+   "name": "IKEA UPPDATERA 收纳盒（粉）24×17",
+   "short": "粉色收纳盒",
+   "status": "预告",
+   "price": 1,
+   "category": "其他",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/X05-ref.jpg"
+   ],
+   "photoLabel": "参考图，实物为粉色"
+  },
+  {
+   "code": "X06",
+   "name": "IKEA UPPDATERA 收纳盒（绿）24×17",
+   "short": "绿色收纳盒",
+   "status": "预告",
+   "price": 1,
+   "category": "其他",
+   "condition": "",
+   "note": "",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/X06-ref.jpg"
+   ],
+   "photoLabel": "参考图，实物为绿色"
+  },
+  {
+   "code": "F03",
+   "name": "IKEA KRÖNIKÖR 开放式置物架（红色）",
+   "short": "红色置物架",
+   "status": "已预订",
+   "price": 25,
+   "category": "家具",
+   "condition": "",
+   "note": "三层，60×35×91 cm",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/F03-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "H10",
+   "name": "IKEA TÅNUM 小地毯 60×90",
+   "short": "小地毯",
+   "status": "已预订",
+   "price": 6,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "彩色编织",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/H10-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍",
    "soldPrice": null
+  },
+  {
+   "code": "V39",
+   "name": "False Eyelashes Bundle – 3 Packs",
+   "category": "其他",
+   "price": 2.8,
+   "status": "已售出",
+   "condition": "全新带吊牌",
+   "note": "品牌 Shein",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11232389547",
+   "vintedUrl": "https://www.vinted.com/items/11232389547",
+   "listedAt": "2026-12-17",
+   "soldPrice": 2.8,
+   "soldChannel": "Vinted",
+   "soldAt": "2026-12-17",
+   "shipStatus": "待寄出",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a27f1f-fc99-76af-b3de-202c3d0a9b39",
+   "shipRemindedAt": "2026-12-17"
+  },
+  {
+   "code": "V37",
+   "name": "Palph Pauren V-neck sweater",
+   "category": "服饰鞋包",
+   "price": 28,
+   "status": "已售出",
+   "condition": "很好",
+   "note": "品牌 Ralph Lauren · 尺码 XS / US 2",
+   "photos": [],
+   "channel": "Vinted",
+   "vintedId": "11175794191",
+   "vintedUrl": "https://www.vinted.com/items/11175794191",
+   "listedAt": "2026-12-11",
+   "soldPrice": 28,
+   "soldChannel": "Vinted",
+   "soldAt": "2026-12-12",
+   "shipStatus": "已寄出",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a26ad3-ff20-718f-a716-3224b656c736"
+  },
+  {
+   "code": "C02",
+   "name": "OfAkiva“虞美人”印花旗袍 - S码",
+   "status": "已售出",
+   "price": 25,
+   "category": "服饰鞋包",
+   "condition": "仅穿过3次",
+   "note": "",
+   "listedAt": "2026-12-04",
+   "soldAt": "2026-12-06",
+   "photos": [
+    "img/C02-mx9isv22.jpg",
+    "img/C02-mx9isw7y.jpg"
+   ],
+   "listedTs": "2026-12-04T21:53:43.505Z",
+   "soldPrice": 25
+  },
+  {
+   "code": "X02",
+   "name": "洗衣袋套装",
+   "status": "已售出",
+   "price": 1,
+   "category": "其他",
+   "condition": "Good Condition",
+   "note": "不同尺寸的洗衣袋套装",
+   "listedAt": "2026-12-04",
+   "soldAt": "2026-12-06",
+   "photos": [
+    "img/X02-mx9hgqck.jpg"
+   ],
+   "listedTs": "2026-12-04T21:16:01.706Z",
+   "soldPrice": 1.5,
+   "vintedId": "11099925216",
+   "vintedUrl": "https://www.vinted.com/items/11099925216",
+   "vintedPrice": 1.5,
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a24790-6b07-75bf-9e61-6831534147d0",
+   "shipStatus": "已完成",
+   "soldChannel": "Vinted"
+  },
+  {
+   "code": "F01",
+   "name": "顶天立地伸缩杆隔断帘（全套）",
+   "status": "已售出",
+   "price": 5,
+   "category": "家具",
+   "condition": "已拆好打包，随时可取",
+   "note": "免打孔，杆子可伸缩调高度；白色杆子 + 米灰色帘子两片，适合隔出床位或分隔房间；离得近的话可以帮忙上门安装",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-07",
+   "photos": [
+    "img/F01-ref.jpg"
+   ],
+   "listedTs": "2026-11-25T22:01:39-05:00",
+   "soldPrice": 5,
+   "photoLabel": "参考图，非实拍",
+   "fbTitle": "Floor-to-Ceiling Tension Rod Room Divider Curtain",
+   "fbPrice": 5,
+   "soldChannel": "FB"
+  },
+  {
+   "code": "E03",
+   "name": "电动去毛球器",
+   "status": "已售出",
+   "price": 3,
+   "category": "电器/数码",
+   "condition": "",
+   "note": "原盒和配件都在，秋冬必备，是时候给毛衣们剃毛了！",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-05",
+   "photos": [
+    "img/E03.jpg"
+   ],
+   "soldPrice": 3,
+   "listedTs": "2026-11-25T21:30:00-05:00",
+   "fbTitle": "Electric Fabric Shaver",
+   "fbPrice": 3
+  },
+  {
+   "code": "H02",
+   "name": "焦糖色釉复古陶瓷壶花瓶",
+   "status": "已售出",
+   "price": 10,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "非常适合干花或者暖色系插花，买入价高",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-10",
+   "photos": [
+    "img/H02.jpg"
+   ],
+   "soldPrice": 10,
+   "listedTs": "2026-11-25T21:30:00-05:00",
+   "short": "焦糖釉复古陶瓷壶",
+   "fbTitle": "Vintage Caramel Glaze Ceramic Pitcher Vase",
+   "fbPrice": 10,
+   "fbRemindedAt": "2026-12-10"
+  },
+  {
+   "code": "A12",
+   "name": "薄荷（透明育苗盆）",
+   "status": "已售出",
+   "price": 2,
+   "category": "植物/园艺",
+   "condition": "",
+   "note": "",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-10",
+   "photos": [
+    "img/A14-mwwueat1.jpg"
+   ],
+   "listedTs": "2026-11-25T16:00:00-05:00",
+   "soldPrice": 2
+  },
+  {
+   "code": "A13",
+   "name": "虎尾兰",
+   "status": "已售出",
+   "price": 2,
+   "category": "植物/园艺",
+   "condition": "",
+   "note": "",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A15-mwwugi3w.jpg"
+   ],
+   "soldPrice": 2,
+   "listedTs": "2026-11-25T16:00:00-05:00"
+  },
+  {
+   "code": "A14",
+   "name": "虎尾兰",
+   "status": "已售出",
+   "price": 2,
+   "category": "植物/园艺",
+   "condition": "",
+   "note": "",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-10",
+   "photos": [
+    "img/A16-mwwuhxtb.jpg"
+   ],
+   "listedTs": "2026-11-25T16:00:00-05:00",
+   "soldPrice": 2
+  },
+  {
+   "code": "A15",
+   "name": "石莲花",
+   "status": "已售出",
+   "price": 4,
+   "category": "植物/园艺",
+   "condition": "",
+   "note": "",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-04",
+   "photos": [
+    "img/A17-mwwuiovs.jpg"
+   ],
+   "listedTs": "2026-11-25T16:00:00-05:00",
+   "soldPrice": 4
+  },
+  {
+   "code": "A01",
+   "name": "彩叶芋 Caladium+ 做旧陶罐",
+   "status": "已售出",
+   "price": 15,
+   "category": "植物/园艺",
+   "condition": "休眠期，带盆",
+   "note": "冬季会休眠掉叶，块茎留土里，来年春天再发；陶罐很出片",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A01.jpg"
+   ],
+   "listedTs": "2026-11-25T15:15:00-05:00",
+   "soldPrice": 15
+  },
+  {
+   "code": "A02",
+   "name": "大仙女彩芋",
+   "status": "已售出",
+   "price": 8,
+   "category": "植物/园艺",
+   "condition": "健康，带黑色塑料盆",
+   "note": "颗粒土配好；冬天怕冷，交接时要包好",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A02.jpg"
+   ],
+   "soldPrice": 8,
+   "listedTs": "2026-11-25T15:15:00-05:00"
+  },
+  {
+   "code": "A03",
+   "name": "薄荷（奶白陶瓷盆）",
+   "status": "已售出",
+   "price": 4,
+   "category": "植物/园艺",
+   "condition": "健康，带盆",
+   "note": "2–3天浇一次水",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A03.jpg"
+   ],
+   "listedTs": "2026-11-25T15:15:00-05:00",
+   "soldPrice": 4
+  },
+  {
+   "code": "A04",
+   "name": "绿萝 Pothos（透明育苗盆）",
+   "status": "已售出",
+   "price": 2,
+   "category": "植物/园艺",
+   "condition": "健康",
+   "note": "长藤一根，好养",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A04.jpg"
+   ],
+   "soldPrice": 2,
+   "listedTs": "2026-11-25T15:15:00-05:00"
+  },
+  {
+   "code": "A05",
+   "name": "薄荷（黄色铁皮盆）",
+   "status": "已售出",
+   "price": 4,
+   "category": "植物/园艺",
+   "condition": "健康，带盆",
+   "note": "",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A05.jpg"
+   ],
+   "soldPrice": 4,
+   "listedTs": "2026-11-25T15:15:00-05:00"
+  },
+  {
+   "code": "A06",
+   "name": "园艺套装",
+   "status": "已售出",
+   "price": 3,
+   "category": "植物/园艺",
+   "condition": "部分已开封",
+   "note": "透明育苗盆一叠、珍珠岩、兰花植料、支撑杆",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-04",
+   "photos": [
+    "img/A06.jpg"
+   ],
+   "soldPrice": 3,
+   "listedTs": "2026-11-25T15:15:00-05:00"
+  },
+  {
+   "code": "A07",
+   "name": "液体肥 SUPERthrive Foliage-Pro",
+   "status": "已售出",
+   "price": 10,
+   "category": "植物/园艺",
+   "condition": "只用了一点点",
+   "note": "9-3-6 高氮配方，适合观叶植物，也能用于水培；32 oz（946 ml）装",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A07.jpg"
+   ],
+   "soldPrice": 10,
+   "listedTs": "2026-11-25T15:15:00-05:00"
+  },
+  {
+   "code": "A08",
+   "name": "IKEA 红色浇水壶",
+   "status": "已售出",
+   "price": 2,
+   "category": "植物/园艺",
+   "condition": "九成新",
+   "note": "细长嘴，好看又好用",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-11-25",
+   "photos": [
+    "img/A08.jpg"
+   ],
+   "soldPrice": 2,
+   "listedTs": "2026-11-25T15:15:00-05:00"
+  },
+  {
+   "code": "A10",
+   "name": "可旋转植物架",
+   "status": "已售出",
+   "price": 10,
+   "category": "植物/园艺",
+   "condition": "",
+   "note": "圆托盘可以旋转，轮子可调整位置，放墙角很省地方",
+   "listedAt": "2026-11-25",
+   "soldAt": "2026-12-10",
+   "photos": [
+    "img/A10.jpg",
+    "img/A10-2.jpg"
+   ],
+   "soldPrice": 10,
+   "listedTs": "2026-11-25T15:15:00-05:00",
+   "fbTitle": "5-Tier Wooden Plant Stand with Wheels",
+   "fbPrice": 12,
+   "fbRemindedAt": "2026-12-10"
+  },
+  {
+   "code": "V04",
+   "name": "Black belt",
+   "status": "已售出",
+   "price": 3.6,
+   "category": "服饰鞋包",
+   "condition": "很好",
+   "note": "尺码 Adjustable",
+   "channel": "Vinted",
+   "vintedId": "11089791952",
+   "vintedUrl": "https://www.vinted.com/items/11089791952",
+   "photos": [],
+   "listedAt": null,
+   "soldAt": "2026-12-17",
+   "soldPrice": 3.6,
+   "soldChannel": "Vinted",
+   "shipStatus": "待寄出",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a275ef-2f35-7b6d-87f9-15135f7e2713",
+   "shipRemindedAt": "2026-12-17"
+  },
+  {
+   "code": "V07",
+   "name": "Plush hat",
+   "status": "已售出",
+   "price": 2,
+   "category": "服饰鞋包",
+   "condition": "很好",
+   "note": "尺码 M",
+   "channel": "Vinted",
+   "vintedId": "11089743251",
+   "vintedUrl": "https://www.vinted.com/items/11089743251",
+   "photos": [],
+   "listedAt": null,
+   "soldAt": "2026-12-06",
+   "soldPrice": 2,
+   "shipStatus": "已完成",
+   "soldChannel": "Vinted",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a24dc7-db2f-73b4-97ca-288462dc1429"
+  },
+  {
+   "code": "V17",
+   "name": "Two pairs of calf socks",
+   "status": "已售出",
+   "price": 3,
+   "category": "服饰鞋包",
+   "condition": "全新带吊牌",
+   "note": "品牌 Tadashi · 尺码 S | 5-7.5",
+   "channel": "Vinted",
+   "vintedId": "11088666395",
+   "vintedUrl": "https://www.vinted.com/items/11088666395",
+   "photos": [],
+   "listedAt": null,
+   "soldAt": "2026-12-09",
+   "soldPrice": 3,
+   "shipStatus": "已寄出",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a25978-1538-787c-87a2-3ac135c5d03a",
+   "soldChannel": "Vinted"
+  },
+  {
+   "code": "V20",
+   "name": "UO BDG red jeans",
+   "status": "已售出",
+   "price": 5,
+   "category": "服饰鞋包",
+   "condition": "很好",
+   "note": "品牌 Urban Outfitters · 尺码 XS / US 2",
+   "channel": "Vinted",
+   "vintedId": "11088044915",
+   "vintedUrl": "https://www.vinted.com/items/11088044915",
+   "photos": [],
+   "listedAt": null,
+   "soldAt": "2026-12-17",
+   "soldPrice": 4.3,
+   "soldChannel": "Vinted",
+   "shipStatus": "待寄出",
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a27ea4-50c0-7353-9bd5-54ffcbf652c4",
+   "shipRemindedAt": "2026-12-17"
   },
   {
    "code": "V25",
@@ -1118,205 +1581,43 @@
    "vintedChatUrl": "https://www.vinted.com/inbox/01a2428d-8f0e-75cb-b2f8-aaf212a56a01"
   },
   {
-   "code": "F02",
-   "name": "IKEA DYVLINGE 绿色旋转椅 + BLÅVINGAD 章鱼玩偶",
-   "short": "旋转椅+章鱼",
-   "status": "预告",
-   "price": 130,
-   "category": "家具",
-   "condition": "",
-   "note": "旋转椅和 50cm 黄色章鱼玩偶一起出，不单卖",
-   "listedAt": null,
+   "code": "H05",
+   "name": "IKEA HOLMÖ 纸灯罩落地灯",
+   "status": "送人/自留",
+   "price": 0,
+   "category": "家居装饰",
+   "condition": "灯罩纸有几处破损，已用胶带粘好，不影响使用",
+   "note": "因为灯罩有破损痕迹（见第 2 张实拍），所以免费送，先到先得；E26 灯口；需要自己来搬",
+   "listedAt": "2026-11-25",
    "soldAt": null,
    "photos": [
-    "img/F02-ref.jpg",
-    "img/F02-ref2.jpg"
+    "img/H05-ref.jpg",
+    "img/H05-2.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "listedTs": "2026-11-25T21:55:01-05:00",
+   "soldPrice": null,
+   "photoLabel": "参考图，非实拍"
   },
   {
-   "code": "F03",
-   "name": "IKEA KRÖNIKÖR 开放式置物架（红色）",
-   "short": "红色置物架",
-   "status": "已预订",
-   "price": 25,
-   "category": "家具",
+   "code": "A11",
+   "name": "一袋土",
+   "status": "送人/自留",
+   "price": 0,
+   "category": "植物/园艺",
    "condition": "",
-   "note": "三层，60×35×91 cm",
-   "listedAt": null,
+   "note": "免费送，先到先得",
+   "listedAt": "2026-11-25",
    "soldAt": null,
-   "photos": [
-    "img/F03-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "photos": [],
+   "listedTs": "2026-11-25T16:00:00-05:00",
+   "soldPrice": null
   },
   {
-   "code": "F04",
-   "name": "IKEA ADDE 椅子（白色）",
-   "short": "白椅子",
-   "status": "预告",
-   "price": 5,
-   "category": "家具",
-   "condition": "",
-   "note": "共 2 把，每把 $5，可叠放",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/F04-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K04",
-   "name": "IKEA 365+ 五件套不锈钢刀具",
-   "short": "五件套刀具",
-   "status": "预告",
-   "price": 18,
-   "category": "厨房",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K04-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K06",
-   "name": "IKEA ASPEKT 磨刀器",
-   "short": "磨刀器",
-   "status": "预告",
-   "price": 5,
-   "category": "厨房",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K06-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K07",
-   "name": "IKEA STOCKHOLM 2025 餐盘两件套（灰）",
-   "short": "灰色餐盘",
-   "status": "预告",
-   "price": 8,
-   "category": "厨房",
-   "condition": "",
-   "note": "一大一小两个",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K07-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K08",
-   "name": "IKEA SKOLÄST 伸缩水槽架",
-   "short": "水槽架",
-   "status": "预告",
-   "price": 3,
-   "category": "厨房",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K08-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K09",
-   "name": "IKEA BLANDA BLANK 不锈钢碗 20cm",
-   "short": "不锈钢碗",
-   "status": "预告",
-   "price": 2,
-   "category": "厨房",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K09-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K10",
-   "name": "IKEA GLADELIG 小盘（灰）20cm",
-   "short": "灰色小盘",
-   "status": "预告",
-   "price": 2,
-   "category": "厨房",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K10-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K11",
-   "name": "IKEA CITRONHAJ 油醋瓶",
-   "short": "油醋瓶",
-   "status": "预告",
-   "price": 1,
-   "category": "厨房",
-   "condition": "",
-   "note": "玻璃 + 不锈钢",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K11-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K12",
-   "name": "IKEA LEGITIM 砧板 3 块",
-   "short": "砧板 3 块",
-   "status": "预告",
-   "price": 3,
-   "category": "厨房",
-   "condition": "",
-   "note": "两件套 + 34×24 单块 ×2，一起出",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K12-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K13",
-   "name": "IKEA UPPFYLLD 沥水篮（绿）",
-   "short": "沥水篮",
-   "status": "预告",
-   "price": 1,
-   "category": "厨房",
-   "condition": "",
-   "note": "24cm",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/K13-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "K14",
-   "name": "IKEA MÅNGYLTA 烤盘 33cm",
-   "short": "烤盘",
-   "status": "预告",
-   "price": 5,
-   "category": "厨房",
+   "code": "E02",
+   "name": "唱片",
+   "status": "待上架",
+   "price": null,
+   "category": "电器/数码",
    "condition": "",
    "note": "",
    "listedAt": null,
@@ -1324,181 +1625,40 @@
    "photos": []
   },
   {
-   "code": "H06",
-   "name": "IKEA TOKABO 蘑菇玻璃台灯",
-   "short": "蘑菇台灯",
-   "status": "预告",
-   "price": 10,
-   "category": "家居装饰",
-   "condition": "",
-   "note": "乳白玻璃",
+   "code": "V02",
+   "name": "Cute glasses clip necklace",
+   "status": "送人/自留",
+   "price": 2,
+   "category": "服饰鞋包",
+   "condition": "很好",
+   "note": "",
+   "channel": "Vinted",
+   "vintedId": "11089808191",
+   "vintedUrl": "https://www.vinted.com/items/11089808191",
+   "photos": [],
    "listedAt": null,
    "soldAt": null,
-   "photos": [
-    "img/H06-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "soldPrice": null,
+   "shipStatus": null,
+   "vintedChatUrl": "https://www.vinted.com/inbox/01a2477f-9152-761b-825e-2bea70677bb0",
+   "shipRemindedAt": null,
+   "soldChannel": null
   },
   {
-   "code": "H07",
-   "name": "IKEA 床品：花卉被套 + 枕套 + 黄色床单（Full/Queen）",
-   "short": "床品套装",
-   "status": "预告",
-   "price": 15,
-   "category": "家居装饰",
-   "condition": "",
-   "note": "STRANDLUMMER 被套枕套 + NATTJASMIN 床单，一起出",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/H07-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "H08",
-   "name": "IKEA 抱枕（OMMJÄNGE 抱枕套 + 枕芯）50×50",
-   "short": "抱枕",
-   "status": "预告",
+   "code": "V23",
+   "name": "Chinese embroidered brooch",
+   "status": "待上架",
    "price": 8,
-   "category": "家居装饰",
-   "condition": "",
-   "note": "粉/黄格纹，带枕芯",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/H08-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "H09",
-   "name": "IKEA SANDBRODD 浅绿毯子 130×170",
-   "short": "浅绿毯子",
-   "status": "预告",
-   "price": 5,
-   "category": "家居装饰",
-   "condition": "",
+   "category": "服饰鞋包",
+   "condition": "全新带吊牌",
    "note": "",
+   "channel": "Vinted",
+   "vintedId": "11088899088",
+   "vintedUrl": "https://www.vinted.com/items/11088899088",
+   "photos": [],
    "listedAt": null,
    "soldAt": null,
-   "photos": [
-    "img/H09-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "H10",
-   "name": "IKEA TÅNUM 小地毯 60×90",
-   "short": "小地毯",
-   "status": "已预订",
-   "price": 6,
-   "category": "家居装饰",
-   "condition": "",
-   "note": "彩色编织",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/H10-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍",
    "soldPrice": null
-  },
-  {
-   "code": "H11",
-   "name": "IKEA PÅLYCKE 夹式多用途架",
-   "short": "夹式置物架",
-   "status": "预告",
-   "price": 2,
-   "category": "家居装饰",
-   "condition": "",
-   "note": "有三个非常可爱的鸡尾酒杯，可以一起出",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/H11-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "E04",
-   "name": "IKEA LUNNOM LED 灯泡 E12（可调光）",
-   "short": "LED 灯泡",
-   "status": "预告",
-   "price": 2,
-   "category": "电器/数码",
-   "condition": "",
-   "note": "210 流明，烛台灯泡",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/E04-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "X03",
-   "name": "IKEA TRIXIG 15 件工具套装",
-   "short": "工具套装",
-   "status": "预告",
-   "price": 10,
-   "category": "其他",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/X03-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "X04",
-   "name": "IKEA PÄRKLA 收纳袋 55×49×19",
-   "short": "收纳袋",
-   "status": "预告",
-   "price": 2,
-   "category": "其他",
-   "condition": "",
-   "note": "共 2 个，每个 $2",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/X04-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "X05",
-   "name": "IKEA UPPDATERA 收纳盒（粉）24×17",
-   "short": "粉色收纳盒",
-   "status": "预告",
-   "price": 1,
-   "category": "其他",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/X05-ref.jpg"
-   ],
-   "photoLabel": "参考图，实物为粉色"
-  },
-  {
-   "code": "X06",
-   "name": "IKEA UPPDATERA 收纳盒（绿）24×17",
-   "short": "绿色收纳盒",
-   "status": "预告",
-   "price": 1,
-   "category": "其他",
-   "condition": "",
-   "note": "",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/X06-ref.jpg"
-   ],
-   "photoLabel": "参考图，实物为绿色"
   },
   {
    "code": "X07",
@@ -1512,166 +1672,6 @@
    "listedAt": null,
    "soldAt": null,
    "photos": []
-  },
-  {
-   "code": "V35",
-   "name": "4 cute necklaces",
-   "category": "服饰鞋包",
-   "price": 6,
-   "status": "在售",
-   "condition": "很好",
-   "note": "",
-   "photos": [],
-   "channel": "Vinted",
-   "vintedId": "11146378942",
-   "vintedUrl": "https://www.vinted.com/items/11146378942",
-   "listedAt": "2026-12-09"
-  },
-  {
-   "code": "V36",
-   "name": "2 pair of ear clips",
-   "category": "服饰鞋包",
-   "price": 4,
-   "status": "在售",
-   "condition": "全新无吊牌",
-   "note": "",
-   "photos": [],
-   "channel": "Vinted",
-   "vintedId": "11146343614",
-   "vintedUrl": "https://www.vinted.com/items/11146343614",
-   "listedAt": "2026-12-09"
-  },
-  {
-   "code": "K16",
-   "name": "NARITA 火锅烤肉多功能料理锅 4L",
-   "status": "在售",
-   "price": 20,
-   "category": "厨房",
-   "condition": "有使用痕迹",
-   "note": "美国 NARITA 电火锅，火锅 + 不粘烤盘两用，可调温，3–4 人刚好",
-   "listedAt": "2026-12-09",
-   "soldAt": null,
-   "photos": [
-    "img/K16-ref.jpg",
-    "img/K16-ref-2.jpg",
-    "img/K16-ref-3.jpg"
-   ],
-   "soldPrice": null,
-   "listedTs": "2026-12-09T16:39:38-05:00",
-   "fbTitle": null,
-   "fbPrice": null,
-   "photoLabel": "参考图，非实拍"
-  },
-  {
-   "code": "F05",
-   "name": "IKEA GLADOM 白色小圆桌（托盘边桌）",
-   "status": "预告",
-   "price": 8,
-   "category": "家具",
-   "condition": "",
-   "note": "桌面可以拿下来当托盘，放沙发边、床边都好看",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/F05-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "F06",
-   "name": "IKEA EKRAR 白色衣帽架",
-   "status": "预告",
-   "price": 8,
-   "category": "家具",
-   "condition": "",
-   "note": "落地式，挂外套、帽子、包",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/F06-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
-   "code": "V37",
-   "name": "Palph Pauren V-neck sweater",
-   "category": "服饰鞋包",
-   "price": 28,
-   "status": "已售出",
-   "condition": "很好",
-   "note": "品牌 Ralph Lauren · 尺码 XS / US 2",
-   "photos": [],
-   "channel": "Vinted",
-   "vintedId": "11175794191",
-   "vintedUrl": "https://www.vinted.com/items/11175794191",
-   "listedAt": "2026-12-11",
-   "soldPrice": 28,
-   "soldChannel": "Vinted",
-   "soldAt": "2026-12-12",
-   "shipStatus": "已寄出",
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a26ad3-ff20-718f-a716-3224b656c736"
-  },
-  {
-   "code": "V38",
-   "name": "3-in-1 Outdoor Hiking Jacket + black fleece inner",
-   "category": "服饰鞋包",
-   "price": 20,
-   "status": "在售",
-   "condition": "很好",
-   "note": "品牌 wooye · 尺码 S / US 4-6",
-   "photos": [],
-   "channel": "Vinted",
-   "vintedId": "11208653432",
-   "vintedUrl": "https://www.vinted.com/items/11208653432",
-   "listedAt": "2026-12-17"
-  },
-  {
-   "code": "V39",
-   "name": "False Eyelashes Bundle – 3 Packs",
-   "category": "其他",
-   "price": 2.8,
-   "status": "已售出",
-   "condition": "全新带吊牌",
-   "note": "品牌 Shein",
-   "photos": [],
-   "channel": "Vinted",
-   "vintedId": "11232389547",
-   "vintedUrl": "https://www.vinted.com/items/11232389547",
-   "listedAt": "2026-12-17",
-   "soldPrice": 2.8,
-   "soldChannel": "Vinted",
-   "soldAt": "2026-12-17",
-   "shipStatus": "待寄出",
-   "vintedChatUrl": "https://www.vinted.com/inbox/01a27f1f-fc99-76af-b3de-202c3d0a9b39",
-   "shipRemindedAt": "2026-12-17"
-  },
-  {
-   "code": "V40",
-   "name": "Cute Plush Puppy Crossbody Phone Strap",
-   "category": "服饰鞋包",
-   "price": 1.8,
-   "status": "在售",
-   "condition": "很好",
-   "note": "",
-   "photos": [],
-   "channel": "Vinted",
-   "vintedId": "11232415359",
-   "vintedUrl": "https://www.vinted.com/items/11232415359",
-   "listedAt": "2026-12-17"
-  },
-  {
-   "code": "V41",
-   "name": "Osprey Daylite 2L Waist Pack",
-   "category": "服饰鞋包",
-   "price": 15,
-   "status": "在售",
-   "condition": "良好",
-   "note": "品牌 Osprey",
-   "photos": [],
-   "channel": "Vinted",
-   "vintedId": "11236954480",
-   "vintedUrl": "https://www.vinted.com/items/11236954480",
-   "listedAt": "2026-12-17"
   }
  ]
 }
