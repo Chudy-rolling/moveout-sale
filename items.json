@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-17T21:23:10-05:00",
+  "updated": "2026-12-17T22:18:07-05:00",
   "coverPicks": [
    "A10",
    "A02",
@@ -1671,6 +1671,70 @@
    "listedAt": null,
    "soldAt": null,
    "photos": []
+  },
+  {
+   "code": "H12",
+   "name": "IKEA LERSTA 银色鹅颈落地灯",
+   "short": "落地灯",
+   "status": "预告",
+   "price": 7,
+   "category": "家居装饰",
+   "condition": "",
+   "note": "铝制灯罩，灯臂可调，适合放沙发或床边阅读；高约 131cm",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/H12-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "F07",
+   "name": "IKEA LENNART 白色三层网格抽屉柜",
+   "short": "抽屉柜",
+   "status": "预告",
+   "price": 5,
+   "category": "家具",
+   "condition": "",
+   "note": "三层网格抽屉，带脚轮，可放书桌下；抽屉放得下 A4 纸",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/F07-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "F08",
+   "name": "IKEA LAGKAPTEN / ADILS 白色书桌 120×60cm",
+   "short": "白色书桌",
+   "status": "预告",
+   "price": 20,
+   "category": "家具",
+   "condition": "",
+   "note": "白色桌面 + 白色桌腿，120×60cm，需要自己拆装搬运",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/F08-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
+  },
+  {
+   "code": "X08",
+   "name": "IKEA FNISS 白色小垃圾桶 10L",
+   "short": "小垃圾桶",
+   "status": "预告",
+   "price": 1,
+   "category": "其他",
+   "condition": "",
+   "note": "白色塑料，高 28cm",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/X08-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
   }
  ]
 }
