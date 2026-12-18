@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-18T03:54:59.983Z",
+  "updated": "2026-12-18T03:55:21.620Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -562,22 +562,6 @@
    "soldPrice": null
   },
   {
-   "code": "E04",
-   "name": "IKEA LUNNOM LED 灯泡 E12（可调光）",
-   "short": "LED 灯泡",
-   "status": "预告",
-   "price": 2,
-   "category": "电器/数码",
-   "condition": "",
-   "note": "210 流明，烛台灯泡",
-   "listedAt": null,
-   "soldAt": null,
-   "photos": [
-    "img/E04-ref.jpg"
-   ],
-   "photoLabel": "参考图（宜家官网），非实拍"
-  },
-  {
    "code": "F02",
    "name": "IKEA DYVLINGE 绿色旋转椅 + BLÅVINGAD 章鱼玩偶",
    "short": "旋转椅+章鱼",
@@ -594,6 +578,22 @@
    ],
    "photoLabel": "参考图（宜家官网），非实拍",
    "soldPrice": null
+  },
+  {
+   "code": "E04",
+   "name": "IKEA LUNNOM LED 灯泡 E12（可调光）",
+   "short": "LED 灯泡",
+   "status": "预告",
+   "price": 2,
+   "category": "电器/数码",
+   "condition": "",
+   "note": "210 流明，烛台灯泡",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/E04-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍"
   },
   {
    "code": "F04",
