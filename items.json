@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-18T03:54:15.731Z",
+  "updated": "2026-12-18T03:54:59.983Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -1677,7 +1677,7 @@
    "name": "IKEA LERSTA 银色鹅颈落地灯",
    "short": "落地灯",
    "status": "预告",
-   "price": 7,
+   "price": 10,
    "category": "家居装饰",
    "condition": "",
    "note": "铝制灯罩，灯臂可调，适合放沙发或床边阅读；高约 131cm",
@@ -1686,7 +1686,8 @@
    "photos": [
     "img/H12-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "photoLabel": "参考图（宜家官网），非实拍",
+   "soldPrice": null
   },
   {
    "code": "F07",
