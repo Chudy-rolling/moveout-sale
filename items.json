@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-17T22:18:07-05:00",
+  "updated": "2026-12-18T03:54:04.229Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -1728,13 +1728,14 @@
    "price": 1,
    "category": "其他",
    "condition": "",
-   "note": "白色塑料，高 28cm",
+   "note": "有2个，白色塑料，高 28cm",
    "listedAt": null,
    "soldAt": null,
    "photos": [
     "img/X08-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "photoLabel": "参考图（宜家官网），非实拍",
+   "soldPrice": null
   }
  ]
 }
