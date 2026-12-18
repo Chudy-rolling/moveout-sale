@@ -38,6 +38,9 @@ textarea{min-height:80px;resize:vertical}
 .arow img,.arow .th{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--sage)}
 .arow .meta{display:grid;gap:2px}.arow small{color:var(--mute);font-size:13px}
 .arow .ctl{display:flex;gap:6px;align-items:center}
+.arow .drag{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;border-radius:10px;background:var(--sage);color:var(--mute);font-size:20px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.arow.dragging{opacity:.55;box-shadow:0 6px 18px rgba(0,0,0,.18);position:relative;z-index:5}
+.arow.ov-t{box-shadow:0 -3px 0 var(--terra)}.arow.ov-b{box-shadow:0 3px 0 var(--terra)}
 .arow select{min-height:38px;padding:4px 8px;font-size:14px;width:auto}
 .grp{font-size:13px;color:var(--mute);margin:18px 0 -6px}
 dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
@@ -302,14 +305,33 @@ function render(){
     rows.forEach(r=>vis[r.code]=rows.map(x=>x.code));
     if(!rows.length)return"";
     return `<div class="grp">${names[k]}（${rows.length}）</div>`+rows.map(i=>{const p=imgSrc((i.photos||[])[0]||"");
-    return `<div class="arow">${p?`<img src="${esc(p)}" alt="">`:`<div class="th"></div>`}
+    return `<div class="arow" data-code="${esc(i.code)}">${p?`<img src="${esc(p)}" alt="">`:`<div class="th"></div>`}
     <div class="meta"><strong>${esc(i.code)} ${esc(i.name)}</strong>
     <small>${i.price!=null?"$"+esc(i.price):"未定价"}${i.listedAt?" · 上架 "+esc(md(i.listedAt)):""}${i.soldAt?" · 售出 "+esc(md(i.soldAt)):""}${i.status==="已售出"&&i.soldPrice!=null&&+i.soldPrice!==+i.price?" · 成交 $"+esc(i.soldPrice):""}</small>${i.channel!=="Vinted"&&i.vintedId?`<small>也在 Vinted${i.vintedPrice!=null?" $"+esc(i.vintedPrice):""}${i.soldChannel?" · 在 "+esc(i.soldChannel)+" 卖出":""}${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.channel==="Vinted"?`<small>Vinted${i.shipStatus?" · "+esc(i.shipStatus):""} · <a href="${esc(i.vintedUrl)}" target="_blank" rel="noopener" style="color:inherit">商品</a>${i.vintedChatUrl?` · <a href="${esc(i.vintedChatUrl)}" target="_blank" rel="noopener" style="color:inherit">聊天/运单</a>`:""}</small>`:""}${i.fbTitle?`<small>也在 FB${i.fbPrice!=null&&+i.fbPrice!==+i.price?" $"+esc(i.fbPrice):""}${i.soldChannel==="FB"?" · 在 FB 卖出":""} · <a href="https://www.facebook.com/marketplace/you/selling" target="_blank" rel="noopener" style="color:inherit">我的 FB 交易帖</a></small>`:""}${i.privateNote?`<small style="color:var(--terra)">备注：${esc(i.privateNote)}</small>`:""}</div>
     <div class="ctl"><select data-s="${esc(i.code)}" aria-label="状态">${STATUSES.map(s=>`<option${s===i.status?" selected":""}>${s}</option>`).join("")}</select>
-    <button class="btn small mv" data-mv="${esc(i.code)}|-1" aria-label="上移" title="上移">↑</button><button class="btn small mv" data-mv="${esc(i.code)}|1" aria-label="下移" title="下移">↓</button>
-    <button class="btn small" data-e="${esc(i.code)}">编辑</button></div></div>`}).join("")}).join("");
+    <button class="btn small" data-e="${esc(i.code)}">编辑</button><span class="drag" title="按住拖动排序" aria-label="拖动排序">⠿</span></div></div>`}).join("")}).join("");
   if(!$("list").innerHTML.trim())$("list").innerHTML=`<p class="hint" style="margin-top:12px">这个状态下没有物品。</p>`;
 }
+/* 拖拽排序：按住右侧 ⠿ 上下拖，松手后保存；只能在同一分组内调整 */
+(()=>{let dg=null;const L=()=>$("list");
+ const peers=()=>(vis[dg.code]||[]).filter(c=>c!==dg.code).map(c=>L().querySelector(`.arow[data-code="${CSS.escape(c)}"]`)).filter(Boolean);
+ const clr=()=>L().querySelectorAll(".ov-t,.ov-b").forEach(r=>r.classList.remove("ov-t","ov-b"));
+ L().addEventListener("pointerdown",e=>{const h=e.target.closest(".drag");if(!h||busy)return;const row=h.closest(".arow");if((vis[row.dataset.code]||[]).length<2){toast("这一组只有一件，没法排序");return}
+  dg={code:row.dataset.code,row,tgt:null,after:false,y0:e.clientY};row.classList.add("dragging");try{h.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ L().addEventListener("pointermove",e=>{if(!dg)return;e.preventDefault();
+  dg.row.style.transform=`translateY(${e.clientY-dg.y0}px)`;
+  if(e.clientY<70)window.scrollBy(0,-14);else if(e.clientY>innerHeight-70)window.scrollBy(0,14);
+  clr();const ps=peers();let tgt=null,after=true;
+  for(const r of ps){const b=r.getBoundingClientRect();if(e.clientY<b.top+b.height/2){tgt=r;after=false;break}}
+  if(!tgt&&ps.length){tgt=ps[ps.length-1];after=true}
+  if(tgt){dg.tgt=tgt.dataset.code;dg.after=after;tgt.classList.add(after?"ov-b":"ov-t")}});
+ const end=async e=>{if(!dg)return;const g=dg;dg=null;clr();g.row.classList.remove("dragging");g.row.style.transform="";
+  if(e.type==="pointercancel"||!g.tgt)return;
+  const order=(vis[g.code]||[]).filter(c=>c!==g.code),at=order.indexOf(g.tgt)+(g.after?1:0);order.splice(at,0,g.code);
+  if(order.join()===(vis[g.code]||[]).join())return;
+  await commit(`排序：拖动 ${g.code}`,d=>{const a=d.items,i=a.findIndex(x=>x.code===g.code),[it]=a.splice(i,1),j=a.findIndex(x=>x.code===g.tgt);a.splice(g.after?j+1:j,0,it)})};
+ L().addEventListener("pointerup",end);L().addEventListener("pointercancel",end);
+})();
 function applyStatus(i,s){
   i.status=s;
   if(s==="在售"&&!i.listedAt)i.listedAt=today();
@@ -355,9 +377,6 @@ document.addEventListener("click",async e=>{
   const vb=e.target.closest("[data-v]");if(vb){const m=vb.dataset.v==="money";$("itemsView").hidden=m;$("moneyView").hidden=!m;document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b===vb));return}
   const ch=e.target.closest("[data-ch]");if(ch){chan=ch.dataset.ch;render();return}
   const ik=e.target.closest("[data-ik]");if(ik){ikOnly=!ikOnly;try{localStorage.setItem("ms_ik",ikOnly?"1":"")}catch(e){}render();return}
-  const mv=e.target.closest("[data-mv]");if(mv){const[code,dir]=mv.dataset.mv.split("|");const arr=vis[code]||[],p=arr.indexOf(code),nb=arr[p+ +dir];
-    if(!nb){toast(+dir<0?"已经在最前面了":"已经在最后面了");return}
-    await commit(`排序：${code} ${+dir<0?"上移":"下移"}`,d=>{const a=d.items,i=a.findIndex(x=>x.code===code),[it]=a.splice(i,1),j=a.findIndex(x=>x.code===nb);a.splice(+dir<0?j:j+1,0,it)});return}
   const sf=e.target.closest("[data-sf]");if(sf){stf=sf.dataset.sf;try{localStorage.setItem("ms_stf",stf)}catch(e){}render();return}
   const t=e.target.closest("[data-e],[data-k]");if(!t)return;
   if(t.dataset.e)openEdit(t.dataset.e);else{photos.splice(+t.dataset.k,1);drawThumbs()}
