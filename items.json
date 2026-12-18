@@ -4,7 +4,7 @@
   "sub": "毕业回国，植物、家具和生活好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-18T03:54:04.229Z",
+  "updated": "2026-12-18T03:54:15.731Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -1693,7 +1693,7 @@
    "name": "IKEA LENNART 白色三层网格抽屉柜",
    "short": "抽屉柜",
    "status": "预告",
-   "price": 5,
+   "price": 10,
    "category": "家具",
    "condition": "",
    "note": "三层网格抽屉，带脚轮，可放书桌下；抽屉放得下 A4 纸",
@@ -1702,7 +1702,8 @@
    "photos": [
     "img/F07-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "photoLabel": "参考图（宜家官网），非实拍",
+   "soldPrice": null
   },
   {
    "code": "F08",
