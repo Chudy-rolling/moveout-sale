@@ -1431,7 +1431,7 @@
    "soldAt": "2026-12-17",
    "soldPrice": 4.3,
    "soldChannel": "Vinted",
-   "shipStatus": "待寄出",
+   "shipStatus": "已寄出",
    "vintedChatUrl": "https://www.vinted.com/inbox/01a27ea4-50c0-7353-9bd5-54ffcbf652c4",
    "shipRemindedAt": "2026-12-17"
   },
