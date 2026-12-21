@@ -4,7 +4,7 @@
   "sub": "毕业回国，宜家家具、厨房和家居好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-18T23:44:56.074Z",
+  "updated": "2026-12-21T06:02:17.000Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -1741,6 +1741,23 @@
    ],
    "photoLabel": "参考图（宜家官网），非实拍",
    "listedTs": "2026-12-18T23:44:56.074Z",
+   "soldPrice": null
+  },
+  {
+   "code": "K17",
+   "name": "IKEA GRÖNSAKER 竹制大碗 11英寸（可当和面盆）",
+   "short": "竹制大碗",
+   "status": "预告",
+   "price": 8,
+   "category": "厨房",
+   "condition": "",
+   "note": "竹制，直径 11 英寸、高 4 英寸",
+   "listedAt": null,
+   "soldAt": null,
+   "photos": [
+    "img/K17-ref.jpg"
+   ],
+   "photoLabel": "参考图（宜家官网），非实拍",
    "soldPrice": null
   }
  ]
