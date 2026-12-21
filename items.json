@@ -4,7 +4,7 @@
   "sub": "毕业回国，宜家家具、厨房和家居好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-21T06:07:54.618Z",
+  "updated": "2026-12-21T06:09:58.706Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -598,7 +598,7 @@
   {
    "code": "F05",
    "name": "IKEA GLADOM 白色小圆桌（托盘边桌）",
-   "status": "预告",
+   "status": "已预订",
    "price": 8,
    "category": "家具",
    "condition": "",
@@ -608,7 +608,8 @@
    "photos": [
     "img/F05-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "photoLabel": "参考图（宜家官网），非实拍",
+   "soldPrice": null
   },
   {
    "code": "F06",
