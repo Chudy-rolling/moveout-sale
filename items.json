@@ -4,7 +4,7 @@
   "sub": "毕业回国，宜家家具、厨房和家居好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-21T06:07:44.420Z",
+  "updated": "2026-12-21T06:07:54.618Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -934,17 +934,19 @@
    "code": "X04",
    "name": "IKEA PÄRKLA 收纳袋 55×49×19",
    "short": "收纳袋",
-   "status": "预告",
+   "status": "在售",
    "price": 2,
    "category": "其他",
    "condition": "",
    "note": "共 2 个，每个 $2",
-   "listedAt": null,
+   "listedAt": "2026-12-21",
    "soldAt": null,
    "photos": [
     "img/X04-ref.jpg"
    ],
-   "photoLabel": "参考图（宜家官网），非实拍"
+   "photoLabel": "参考图（宜家官网），非实拍",
+   "listedTs": "2026-12-21T06:07:54.618Z",
+   "soldPrice": null
   },
   {
    "code": "X05",
