@@ -265,7 +265,7 @@ function render(){
   const on=all.filter(i=>i.status==="在售"||i.status==="已预订");
   $("sOn").textContent=on.length;$("sSold").textContent=all.filter(i=>i.status==="已售出").length;
   $("sVal").textContent="$"+on.reduce((s,i)=>s+(+i.price||0),0);
-  const sold=all.filter(i=>i.status==="已售出");
+  const sold=[...all.filter(i=>i.status==="已售出"),...((data.shop&&data.shop.extraIncome)||[]).map((e,n)=>({code:"其他"+(n+1),name:e.name,price:e.amount,soldPrice:e.amount,soldAt:e.date,soldChannel:e.channel||"其他",category:"其他"}))];
   const got=i=>i.soldPrice??i.price??0;
   const rev=Math.round(sold.reduce((s,i)=>s+(+got(i)||0),0)*100)/100,list=sold.reduce((s,i)=>s+(+i.price||0),0);
   $("sRev").textContent="$"+(Number.isInteger(rev)?rev:rev.toFixed(2));

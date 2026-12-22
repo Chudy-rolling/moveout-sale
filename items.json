@@ -4,7 +4,7 @@
   "sub": "毕业回国，宜家家具、厨房和家居好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-22T02:49:11.000Z",
+  "updated": "2026-12-22T02:52:07.000Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -18,7 +18,15 @@
    "img": "img/poster-ikea-wide.jpg",
    "cat": "IKEA",
    "alt": "IKEA 宜家专场预告：现在付定金预订，1/20 起 JSQ 自提"
-  }
+  },
+  "extraIncome": [
+   {
+    "name": "毕业服出租",
+    "amount": 8,
+    "date": "2026-12-21",
+    "channel": "出租"
+   }
+  ]
  },
  "items": [
   {
@@ -294,7 +302,7 @@
   {
    "code": "V01",
    "name": "H&M Denim short skirt with straps",
-   "status": "在售",
+   "status": "已售出",
    "price": 3,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -304,8 +312,9 @@
    "vintedUrl": "https://www.vinted.com/items/11087580741",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 1.48,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "V03",
@@ -358,7 +367,7 @@
   {
    "code": "V08",
    "name": "Beige suit pants",
-   "status": "在售",
+   "status": "已售出",
    "price": 8,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -368,13 +377,14 @@
    "vintedUrl": "https://www.vinted.com/items/11089726536",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 3.94,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "V09",
    "name": "Levi's green jeans",
-   "status": "在售",
+   "status": "已售出",
    "price": 10.8,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -384,8 +394,9 @@
    "vintedUrl": "https://www.vinted.com/items/11089713864",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 5.32,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "V10",
@@ -406,7 +417,7 @@
   {
    "code": "V11",
    "name": "Silver halter neck top",
-   "status": "在售",
+   "status": "已售出",
    "price": 5,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -416,8 +427,9 @@
    "vintedUrl": "https://www.vinted.com/items/11089689562",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 2.46,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "V12",
@@ -438,7 +450,7 @@
   {
    "code": "V13",
    "name": "Cat print sports vest with chest pad",
-   "status": "在售",
+   "status": "已售出",
    "price": 1.63,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -448,13 +460,14 @@
    "vintedUrl": "https://www.vinted.com/items/11089584090",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 0.8,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "V14",
    "name": "Lululemon black drawstring top",
-   "status": "在售",
+   "status": "已售出",
    "price": 5,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -464,8 +477,9 @@
    "vintedUrl": "https://www.vinted.com/items/11089106470",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 2.46,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "V15",
@@ -534,7 +548,7 @@
   {
    "code": "V21",
    "name": "Adidas quarter-zip sweatshirt",
-   "status": "在售",
+   "status": "已售出",
    "price": 3.6,
    "category": "服饰鞋包",
    "condition": "一般",
@@ -544,13 +558,14 @@
    "vintedUrl": "https://www.vinted.com/items/11087798232",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 1.77,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "V22",
    "name": "Denim short jacket",
-   "status": "在售",
+   "status": "已售出",
    "price": 5.6,
    "category": "服饰鞋包",
    "condition": "很好",
@@ -560,8 +575,9 @@
    "vintedUrl": "https://www.vinted.com/items/11087631744",
    "photos": [],
    "listedAt": null,
-   "soldAt": null,
-   "soldPrice": null
+   "soldAt": "2026-12-21",
+   "soldPrice": 2.77,
+   "soldChannel": "线下二手店"
   },
   {
    "code": "F02",
