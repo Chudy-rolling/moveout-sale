@@ -4,7 +4,7 @@
   "sub": "毕业回国，宜家家具、厨房和家居好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-21T06:28:23.937Z",
+  "updated": "2026-12-22T02:49:11.000Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -205,20 +205,21 @@
   {
    "code": "K01",
    "name": "IKEA BEHÖVD 保温壶 1L（薄荷绿）",
-   "status": "在售",
+   "status": "已售出",
    "price": 2,
    "category": "厨房",
    "condition": "",
    "note": "薄荷绿很漂亮，当摆件都很不错",
    "listedAt": "2026-11-25",
-   "soldAt": null,
+   "soldAt": "2026-12-21",
    "photos": [
     "img/K01.jpg"
    ],
-   "soldPrice": null,
+   "soldPrice": 2,
    "listedTs": "2026-11-25T21:30:00-05:00",
    "fbTitle": "IKEA BEHÖVD Vacuum Flask 1L (Mint Green)",
-   "fbPrice": 2
+   "fbPrice": 2,
+   "soldChannel": "FB"
   },
   {
    "code": "K03",
