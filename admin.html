@@ -264,7 +264,7 @@ function render(){
   $("ship").innerHTML=pend.length?`<div class="card" style="margin-top:12px;border-color:var(--terra)"><b style="color:var(--terra)">Vinted 待寄出 ${pend.length} 件</b>${pend.map(i=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.code)} ${esc(i.name)}</span><a href="${esc(i.vintedChatUrl||i.vintedUrl)}" target="_blank" rel="noopener" style="color:var(--terra);font-size:14px;white-space:nowrap">${i.vintedChatUrl?"打开运单聊天":"打开 Vinted"}</a></div>`).join("")}<span class="hint">点「打开运单聊天」→ 聊天页里的「Open QR code」就是运单；每天早上 Claude 也会发汇总好的待寄清单</span></div>`:"";
   const on=all.filter(i=>i.status==="在售"||i.status==="已预订");
   $("sOn").textContent=on.length;$("sSold").textContent=all.filter(i=>i.status==="已售出").length;
-  $("sVal").textContent="$"+on.reduce((s,i)=>s+(+i.price||0),0);
+  {const v=Math.round(on.reduce((s,i)=>s+(+i.price||0),0)*100)/100;$("sVal").textContent="$"+(Number.isInteger(v)?v:v.toFixed(2))}
   const sold=[...all.filter(i=>i.status==="已售出"),...((data.shop&&data.shop.extraIncome)||[]).map((e,n)=>({code:"其他"+(n+1),name:e.name,price:e.amount,soldPrice:e.amount,soldAt:e.date,soldChannel:e.channel||"其他",category:"其他"}))];
   const got=i=>i.soldPrice??i.price??0;
   const rev=Math.round(sold.reduce((s,i)=>s+(+got(i)||0),0)*100)/100,list=sold.reduce((s,i)=>s+(+i.price||0),0);
