@@ -4,7 +4,7 @@
   "sub": "毕业回国，宜家家具、厨房和家居好物低价转出，先到先得",
   "pickup": "Jersey City · Journal Square PATH 站附近自提",
   "contact": "小红书号 9491806204",
-  "updated": "2026-12-22T02:53:40.000Z",
+  "updated": "2026-12-30T22:32:39.000Z",
   "coverPicks": [
    "A10",
    "A02",
@@ -160,17 +160,17 @@
   {
    "code": "H01",
    "name": "凹凸点纹玻璃花瓶",
-   "status": "在售",
+   "status": "已售出",
    "price": 5,
    "category": "家居装饰",
    "condition": "",
    "note": "透明厚玻璃，收腰造型",
    "listedAt": "2026-11-25",
-   "soldAt": null,
+   "soldAt": "2026-12-30",
    "photos": [
     "img/H01.jpg"
    ],
-   "soldPrice": null,
+   "soldPrice": 5,
    "listedTs": "2026-11-25T21:30:00-05:00",
    "short": "凹凸点纹玻璃花瓶",
    "fbTitle": "Glass Vase",
@@ -179,7 +179,7 @@
   {
    "code": "H03",
    "name": "Godinger Dublin 水晶玻璃细口花瓶",
-   "status": "在售",
+   "status": "送人/自留",
    "price": 4,
    "category": "家居装饰",
    "condition": "",
